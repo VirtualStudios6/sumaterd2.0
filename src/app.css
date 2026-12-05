@@ -1709,3 +1709,17 @@ html.is-app .drawer-social {
   width: 18px;
   height: 18px;
 }
+.landing-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+.landing-soon {
+  align-self: center;
+  color: #c7d2e4;
+  font-size: 13px;
+  font-weight: 650;
+}
+.landing-footer {
+  margin-top: clamp(60px, 8vw, 100px);
+}

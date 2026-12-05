@@ -3,13 +3,14 @@ import {
   ChevronDown,
   Download,
   Handshake,
+  HeartHandshake,
   MessageCircle,
   Newspaper,
   Sparkles,
   UsersRound,
   Vote,
 } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useSiteSettings } from '../app/SiteSettingsProvider'
@@ -31,61 +32,19 @@ const PILLARS = [
   'Futuro',
 ]
 
-/** Cuenta de 0 al valor cuando aparece en pantalla. */
-function CountUp({ value, suffix = '' }: { value: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const [shown, setShown] = useState(0)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || !value) return
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      setShown(value)
-      return
-    }
-    let frame = 0
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      observer.disconnect()
-      const start = performance.now()
-      const tick = (now: number) => {
-        const progress = Math.min(1, (now - start) / 1400)
-        setShown(Math.round(value * (1 - Math.pow(1 - progress, 3))))
-        if (progress < 1) frame = requestAnimationFrame(tick)
-      }
-      frame = requestAnimationFrame(tick)
-    })
-    observer.observe(el)
-    return () => {
-      observer.disconnect()
-      cancelAnimationFrame(frame)
-    }
-  }, [value])
-  return (
-    <span ref={ref}>
-      {shown}
-      {suffix}
-    </span>
-  )
-}
-
 export function LandingPage() {
-  const { siteName, contactEmail } = useSiteSettings()
+  const { siteName } = useSiteSettings()
   const [articles, setArticles] = useState<Article[]>([])
-  const [total, setTotal] = useState(0)
   const installed = isInstalledApp()
   useEffect(() => {
     getFeedArticles(30)
       .then(({ articles: items }) => {
         const visible = items.filter((a) => isPublicCategory(a.category))
-        setTotal(visible.length)
         setArticles(visible.slice(0, 3))
       })
       .catch(() => undefined)
   }, [])
   useRevealOnScroll('.landing [data-reveal]', [articles.length])
-  const partnerHref = contactEmail
-    ? `mailto:${contactEmail}?subject=${encodeURIComponent('Quiero apoyar a SumateRD')}`
-    : '/contacto'
 
   return (
     <div className="landing">
@@ -190,27 +149,6 @@ export function LandingPage() {
         </div>
       </section>
 
-      <section className="landing-stats" aria-label="SumateRD en cifras">
-        <div data-reveal>
-          <strong>
-            <CountUp value={32} />
-          </strong>
-          <span>provincias, una sola voz</span>
-        </div>
-        <div data-reveal>
-          <strong>
-            <CountUp value={Math.max(total, 1)} suffix="+" />
-          </strong>
-          <span>publicaciones en el portal</span>
-        </div>
-        <div data-reveal>
-          <strong>
-            <CountUp value={100} suffix="%" />
-          </strong>
-          <span>ciudadana e independiente</span>
-        </div>
-      </section>
-
       {articles.length > 0 && (
         <section className="landing-section">
           <p className="landing-eyebrow" data-reveal>
@@ -271,15 +209,10 @@ export function LandingPage() {
               juntos una plataforma ciudadana con alcance nacional y en la diáspora.
             </p>
             <div className="landing-join-actions">
-              {partnerHref.startsWith('mailto:') ? (
-                <a href={partnerHref} className="landing-btn light small">
-                  Conversemos <ArrowRight aria-hidden="true" />
-                </a>
-              ) : (
-                <Link to={partnerHref} className="landing-btn light small">
-                  Conversemos <ArrowRight aria-hidden="true" />
-                </Link>
-              )}
+              <button type="button" className="landing-btn light small" disabled>
+                <HeartHandshake aria-hidden="true" /> Donar
+              </button>
+              <span className="landing-soon">Próximamente</span>
             </div>
           </div>
         </div>
@@ -297,15 +230,6 @@ export function LandingPage() {
           </Link>
         </section>
       )}
-
-      <section className="landing-final" data-reveal>
-        <h2>
-          El cambio empieza con <span className="landing-gradient-text">un clic</span>.
-        </h2>
-        <Link to="/noticias" className="landing-btn primary">
-          Entrar al portal <ArrowRight aria-hidden="true" />
-        </Link>
-      </section>
 
       <footer className="landing-footer">
         <span>
