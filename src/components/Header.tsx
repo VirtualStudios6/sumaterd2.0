@@ -15,6 +15,7 @@ import {
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '../app/AuthProvider'
+import { isInstalledApp } from '../lib/appMode'
 import { CATEGORIES } from '../lib/constants'
 import { logoutUser } from '../services/auth'
 import { Brand } from './Brand'
@@ -48,12 +49,6 @@ const SOCIAL_LINKS = [
     icon: <Youtube aria-hidden="true" />,
   },
 ]
-
-// Dentro de la app instalada (TWA o PWA) no tiene sentido ofrecer la descarga.
-const isInstalledApp = () =>
-  typeof window !== 'undefined' &&
-  (window.matchMedia?.('(display-mode: standalone)').matches ||
-    document.referrer.startsWith('android-app://'))
 
 // Ya están en la barra inferior de la app; no se repiten en el menú lateral.
 const DRAWER_HIDDEN = ['opinion', 'cambio']

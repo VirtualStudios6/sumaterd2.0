@@ -1260,3 +1260,189 @@ body {
   /* El fondo blanco de la imagen se funde con la página */
   mix-blend-mode: multiply;
 }
+
+/* ========================================================================= */
+/* Imágenes que siempre encajan (FitImage)                                   */
+/* ========================================================================= */
+/* Los atributos width/height del HTML no deben fijar la altura real. */
+img {
+  height: auto;
+}
+.fit-image {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--fit-ratio, 16 / 10);
+  overflow: hidden;
+  background: var(--soft);
+}
+/* Relleno: la misma imagen, desenfocada, ocupa el espacio sobrante */
+.fit-image::before {
+  content: '';
+  position: absolute;
+  inset: -30px;
+  z-index: -1;
+  background: var(--fit-src) center / cover no-repeat;
+  filter: blur(26px) saturate(1.2);
+  opacity: 0.55;
+  transform: scale(1.1);
+}
+.fit-image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  border-radius: 0;
+}
+/* Proporción original con alto máximo (portada del artículo, imágenes del texto) */
+.fit-image.natural {
+  aspect-ratio: auto;
+}
+.fit-image.natural > img {
+  height: auto;
+  max-height: min(78vh, 720px);
+}
+.prose figure {
+  margin: 2em 0;
+}
+.prose .fit-image {
+  border-radius: var(--radius-md);
+}
+.prose .fit-image.natural > img {
+  max-height: min(70vh, 620px);
+}
+.article-cover .fit-image {
+  border-radius: var(--radius-lg);
+}
+.card-image,
+.lead-story > a:first-child {
+  display: block;
+  overflow: hidden;
+}
+.lead-story > a:first-child {
+  margin-bottom: 22px;
+}
+.lead-story .fit-image {
+  margin: 0;
+}
+/* La etiqueta de categoría del destacado no es un marco de imagen */
+.lead-story > a.category {
+  display: inline-block;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.prose img,
+.article-cover img {
+  margin: 0 auto;
+}
+
+/* ========================================================================= */
+/* Ajustes de portada en móvil                                               */
+/* ========================================================================= */
+.section-heading span {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .article-cover .fit-image {
+    border-radius: 0;
+  }
+  .article-card:not(.compact) .card-image .fit-image {
+    aspect-ratio: 1 / 1;
+  }
+  .category-strip a {
+    min-height: 0;
+    gap: 6px;
+    padding: 16px 18px;
+  }
+  .category-strip > div {
+    gap: 10px;
+  }
+  .lead-story > a:first-child {
+    margin-bottom: 16px;
+  }
+}
+
+/* ========================================================================= */
+/* Modo app (APK / PWA instalada): experiencia de app nativa                 */
+/* ========================================================================= */
+html.is-app,
+html.is-app body {
+  overscroll-behavior-y: none;
+}
+html.is-app body {
+  -webkit-touch-callout: none;
+}
+html.is-app .footer,
+html.is-app .social-strip,
+html.is-app .header-app-link {
+  display: none !important;
+}
+html.is-app .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgb(255 255 255 / 92%);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+html.is-app .site-header,
+html.is-app .tab-bar,
+html.is-app .meta,
+html.is-app .category,
+html.is-app .section-heading,
+html.is-app button,
+html.is-app .button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+html.is-app img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+html.is-app a,
+html.is-app button {
+  touch-action: manipulation;
+}
+/* Respuesta táctil al pulsar, como en una app */
+html.is-app .article-card,
+html.is-app .lead-story,
+html.is-app .category-strip a,
+html.is-app .button,
+html.is-app .tab-bar a {
+  transition:
+    transform 0.12s ease,
+    opacity 0.12s ease;
+}
+html.is-app .article-card:active,
+html.is-app .lead-story:active,
+html.is-app .category-strip a:active {
+  transform: scale(0.985);
+}
+html.is-app .button:active {
+  transform: scale(0.97);
+}
+html.is-app .tab-bar a:active {
+  opacity: 0.55;
+}
+@media (max-width: 760px) {
+  html.is-app #contenido {
+    min-height: calc(100dvh - 60px - var(--tabbar-h) - env(safe-area-inset-bottom));
+  }
+  html.is-app .home-participation-cta {
+    margin-bottom: 8px;
+  }
+}
+.article-card .card-image {
+  align-self: start;
+}
+.signature-image {
+  max-width: min(320px, 100%);
+  max-height: 120px;
+}

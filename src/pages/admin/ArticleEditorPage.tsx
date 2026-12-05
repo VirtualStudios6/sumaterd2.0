@@ -487,9 +487,18 @@ export function ArticleEditorPage() {
               kind="content"
               onChange={(url) => {
                 const alt = contentImageAlt || 'Imagen del artículo'
-                if (editorRef.current)
-                  editorRef.current.chain().focus().setImage({ src: url, alt }).run()
-                else update('content', `${draft.content}\n\n![${alt}](${url})\n`)
+                const editor = editorRef.current
+                if (editor) {
+                  // Insertar al final del párrafo actual, nunca partiendo una palabra.
+                  const { $from } = editor.state.selection
+                  const blockEnd = $from.depth > 0 ? $from.end() : editor.state.doc.content.size
+                  editor
+                    .chain()
+                    .focus()
+                    .setTextSelection(blockEnd)
+                    .setImage({ src: url, alt })
+                    .run()
+                } else update('content', `${draft.content}\n\n![${alt}](${url})\n`)
                 setContentImageAlt('')
               }}
             />

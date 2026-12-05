@@ -47,6 +47,9 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Build
         run: npm run build
+      # Una página por ruta y por artículo publicado: código 200, SEO y vista previa al compartir.
+      - name: Prerender public routes and articles
+        run: node scripts/prerender.mjs
       - name: Verify custom domain file
         run: test "$(tr -d '\r\n' < dist/CNAME)" = "sumaterd.do"
       - name: Add SPA fallback

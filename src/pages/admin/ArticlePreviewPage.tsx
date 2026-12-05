@@ -5,6 +5,7 @@ import {
   ArticleMeta,
   ArticleSignature,
   CategoryBadge,
+  FitImage,
   MarkdownContent,
   signatureFor,
 } from '../../components/ArticleParts'
@@ -50,7 +51,7 @@ export function ArticlePreviewPage() {
         </header>
         {article.coverImage && (
           <figure className="article-cover">
-            <img src={article.coverImage} alt={article.coverImageAlt} />
+            <FitImage src={article.coverImage} alt={article.coverImageAlt} natural priority />
           </figure>
         )}
         <div className="narrow">

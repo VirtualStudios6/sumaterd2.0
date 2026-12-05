@@ -7,6 +7,7 @@ import {
   ArticleMeta,
   ArticleSignature,
   CategoryBadge,
+  FitImage,
   MarkdownContent,
   ReadingProgress,
   ShareButtons,
@@ -119,13 +120,7 @@ export function ArticlePage() {
       </header>
       {article.coverImage && (
         <figure className="article-cover container">
-          <img
-            src={article.coverImage}
-            alt={article.coverImageAlt}
-            width="1500"
-            height="850"
-            fetchPriority="high"
-          />
+          <FitImage src={article.coverImage} alt={article.coverImageAlt} natural priority />
         </figure>
       )}
       <div className="container narrow">

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useSiteSettings } from '../app/SiteSettingsProvider'
-import { ArticleCard, ArticleMeta, CategoryBadge } from '../components/ArticleParts'
+import { ArticleCard, ArticleMeta, CategoryBadge, FitImage } from '../components/ArticleParts'
 import { EmptyState, ErrorState, Spinner } from '../components/Ui'
 import { db } from '../firebase/client'
 import { CATEGORIES, isPublicCategory } from '../lib/constants'
@@ -160,12 +160,7 @@ export function HomePage() {
                   <article className="lead-story">
                     {main.coverImage && (
                       <Link to={`/articulo/${main.slug}`}>
-                        <img
-                          src={main.coverImage}
-                          alt={main.coverImageAlt}
-                          width="1100"
-                          height="700"
-                        />
+                        <FitImage src={main.coverImage} alt={main.coverImageAlt} priority />
                       </Link>
                     )}
                     <CategoryBadge category={main.category} />

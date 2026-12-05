@@ -4,6 +4,9 @@ import '@fontsource-variable/nunito-sans'
 import { registerSW } from 'virtual:pwa-register'
 import './styles.css'
 import './design.css'
+import { applyAppMode } from './lib/appMode'
+
+applyAppMode()
 
 const requiredFirebaseValues = [
   import.meta.env.VITE_FIREBASE_API_KEY,

@@ -1,5 +1,5 @@
 import { Check, Clock, Facebook, Link2, Share2, UserRound } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import ReactMarkdown from 'react-markdown'
 import { Link } from 'react-router-dom'
 import rehypeSanitize from 'rehype-sanitize'
@@ -8,6 +8,47 @@ import { useSiteSettings } from '../app/SiteSettingsProvider'
 import { CATEGORIES } from '../lib/constants'
 import type { Article, ArticlePublisher, Author } from '../types'
 import { formatDate } from '../utils/date'
+
+/** Textos alternativos por defecto que no aportan nada como pie de foto. */
+const GENERIC_ALTS = new Set(['Imagen del artículo', 'imagen', 'Imagen'])
+
+/**
+ * Imagen que siempre encaja, sea cual sea su tamaño o proporción: se muestra completa
+ * (sin recortes) y el espacio sobrante se rellena con una versión desenfocada de la misma.
+ * - Por defecto ocupa un marco de proporción fija (`ratio`, 16/10).
+ * - Con `natural`, respeta la proporción original con un alto máximo.
+ */
+export function FitImage({
+  src,
+  alt,
+  ratio,
+  natural = false,
+  priority = false,
+  className = '',
+}: {
+  src: string
+  alt: string
+  ratio?: string
+  natural?: boolean
+  priority?: boolean
+  className?: string
+}) {
+  const style = {
+    '--fit-src': `url("${src.replace(/"/g, '%22').replace(/\s/g, '%20')}")`,
+    ...(ratio ? { '--fit-ratio': ratio } : {}),
+  } as CSSProperties
+  return (
+    <span className={`fit-image${natural ? ' natural' : ''} ${className}`.trim()} style={style}>
+      <img
+        src={src}
+        alt={alt}
+        loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
+        {...(priority ? { fetchPriority: 'high' as const } : {})}
+      />
+    </span>
+  )
+}
 
 export function categoryName(slug: string) {
   return CATEGORIES.find((c) => c.slug === slug)?.name ?? slug
@@ -125,14 +166,7 @@ export function ArticleCard({ article, compact = false }: { article: Article; co
     >
       {article.coverImage && (
         <Link to={`/articulo/${article.slug}`} className="card-image" tabIndex={-1}>
-          <img
-            src={article.coverImage}
-            alt={article.coverImageAlt}
-            loading="lazy"
-            decoding="async"
-            width="900"
-            height="560"
-          />
+          <FitImage src={article.coverImage} alt={article.coverImageAlt} />
         </Link>
       )}
       <div className="card-body">
@@ -154,12 +188,15 @@ export function MarkdownContent({ content }: { content: string }) {
         rehypePlugins={[rehypeSanitize]}
         skipHtml
         components={{
-          img: ({ src, alt, title }) => (
-            <figure>
-              <img src={typeof src === 'string' ? src : ''} alt={alt || ''} loading="lazy" />
-              {(title || alt) && <figcaption>{title || alt}</figcaption>}
-            </figure>
-          ),
+          img: ({ src, alt, title }) => {
+            const caption = title || (alt && !GENERIC_ALTS.has(alt.trim()) ? alt : '')
+            return (
+              <figure>
+                <FitImage src={typeof src === 'string' ? src : ''} alt={alt || ''} natural />
+                {caption && <figcaption>{caption}</figcaption>}
+              </figure>
+            )
+          },
           a: ({ href = '', children }) =>
             href.startsWith('/') && !href.startsWith('//') ? (
               <Link to={href}>{children}</Link>
