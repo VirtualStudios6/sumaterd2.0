@@ -6,7 +6,6 @@ import {
   HeartHandshake,
   MessageCircle,
   Newspaper,
-  Sparkles,
   UsersRound,
   Vote,
 } from 'lucide-react'
@@ -78,7 +77,7 @@ export function LandingPage() {
         </div>
         <div className="landing-hero-content">
           <p className="landing-kicker">
-            <Sparkles aria-hidden="true" /> Plataforma ciudadana · República Dominicana
+            Plataforma ciudadana · República Dominicana
           </p>
           <h1>
             Una nueva forma de <span className="landing-gradient-text">hacer país</span>.
@@ -170,11 +169,6 @@ export function LandingPage() {
                 <h3>{article.title}</h3>
               </Link>
             ))}
-          </div>
-          <div className="landing-center" data-reveal>
-            <Link to="/noticias" className="landing-btn primary">
-              Ver todas las noticias <ArrowRight aria-hidden="true" />
-            </Link>
           </div>
         </section>
       )}
