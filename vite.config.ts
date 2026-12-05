@@ -34,7 +34,7 @@ export default defineConfig(({ mode }) => {
       {
         name: 'sumaterd-static-seo',
         generateBundle() {
-          const urls = ['', ...categories.map((category) => `/categoria/${category}`)]
+          const urls = ['', '/noticias', ...categories.map((category) => `/categoria/${category}`)]
           this.emitFile({
             type: 'asset',
             fileName: 'sitemap.xml',

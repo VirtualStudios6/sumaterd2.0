@@ -1,0 +1,416 @@
+/* ==========================================================================
+   Modo oscuro. Se activa con <html data-theme="dark"> (ver src/lib/theme.ts).
+   Primero redefine las variables; después corrige los colores fijos heredados.
+   ========================================================================== */
+:root[data-theme='dark'] {
+  --ink: #e7ecf5;
+  --ink-2: #c2cbda;
+  --muted: #8d99ae;
+  --line: #1e2a3d;
+  --line-strong: #2b3a52;
+  --surface: #111a2c;
+  --canvas: #0a1120;
+  --soft: #18233a;
+  --blue: #5b9bff;
+  --red: #ff5a6e;
+  color-scheme: dark;
+  color: var(--ink);
+  background: var(--canvas);
+}
+:root[data-theme='dark'] body {
+  background: var(--canvas);
+  color: var(--ink);
+}
+:root[data-theme='dark'] ::selection {
+  background: rgb(91 155 255 / 30%);
+}
+
+/* Superficies y cabecera */
+:root[data-theme='dark'] .site-header {
+  background: rgb(10 17 32 / 86%);
+}
+:root[data-theme='dark'] .site-header.is-scrolled,
+:root[data-theme='dark'] html.is-app .site-header {
+  border-bottom-color: var(--line);
+}
+:root[data-theme='dark'].is-app .site-header {
+  background: rgb(10 17 32 / 92%);
+}
+:root[data-theme='dark'] .desktop-nav a {
+  color: var(--ink-2);
+}
+:root[data-theme='dark'] .desktop-nav a:hover,
+:root[data-theme='dark'] .desktop-nav a.active {
+  background: var(--soft);
+  color: var(--ink);
+}
+:root[data-theme='dark'] .icon-button,
+:root[data-theme='dark'] .text-button,
+:root[data-theme='dark'] .user-link {
+  color: var(--ink);
+}
+:root[data-theme='dark'] .icon-button:hover {
+  background: var(--soft);
+}
+:root[data-theme='dark'] .mobile-drawer,
+:root[data-theme='dark'] .sheet {
+  background: var(--surface);
+  color: var(--ink);
+}
+:root[data-theme='dark'] .mobile-drawer nav a {
+  color: var(--ink);
+}
+:root[data-theme='dark'] .mobile-drawer nav a.active {
+  color: var(--blue);
+}
+:root[data-theme='dark'] .tab-bar {
+  background: rgb(10 17 32 / 94%);
+  border-top-color: var(--line);
+}
+:root[data-theme='dark'] .tab-bar a {
+  color: #6b778c;
+}
+:root[data-theme='dark'] .tab-bar a.active {
+  color: var(--ink);
+}
+:root[data-theme='dark'] .footer {
+  background: var(--surface);
+  border-top-color: var(--line);
+}
+:root[data-theme='dark'] .footer a,
+:root[data-theme='dark'] .footer p {
+  color: var(--ink-2);
+}
+:root[data-theme='dark'] .footer strong {
+  color: var(--ink);
+}
+:root[data-theme='dark'] .brand-logo {
+  /* El logo tiene fondo claro: una placa suave lo integra en oscuro */
+  background: rgb(255 255 255 / 92%);
+  border-radius: 10px;
+  padding: 3px 6px;
+}
+
+/* Botones */
+:root[data-theme='dark'] .button:not(.secondary):not(.ghost):not(.light):not(.danger) {
+  border-color: #e7ecf5;
+  background: #e7ecf5;
+  color: #0a1120;
+}
+:root[data-theme='dark'] .button:not(.secondary):not(.ghost):not(.light):not(.danger):hover {
+  background: #ffffff;
+}
+:root[data-theme='dark'] .button.secondary {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+:root[data-theme='dark'] .button.secondary:hover,
+:root[data-theme='dark'] .button.ghost:hover {
+  background: var(--soft);
+}
+:root[data-theme='dark'] .button.ghost {
+  color: var(--ink-2);
+}
+:root[data-theme='dark'] .button.light {
+  background: #ffffff;
+  color: #0a1120;
+}
+:root[data-theme='dark'] .accessibility-trigger {
+  background: #e7ecf5;
+  color: #0a1120;
+  border-color: transparent;
+}
+
+/* Portada y tarjetas */
+:root[data-theme='dark'] .featured-block,
+:root[data-theme='dark'] .category-strip a,
+:root[data-theme='dark'] .author-box,
+:root[data-theme='dark'] .app-download-card,
+:root[data-theme='dark'] .empty,
+:root[data-theme='dark'] .notice {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+:root[data-theme='dark'] .lead-story > p,
+:root[data-theme='dark'] .article-card p,
+:root[data-theme='dark'] .dek,
+:root[data-theme='dark'] .category-strip span,
+:root[data-theme='dark'] .info-page > p {
+  color: var(--ink-2);
+}
+:root[data-theme='dark'] .article-card h3 a,
+:root[data-theme='dark'] .lead-story h2 a,
+:root[data-theme='dark'] .section-heading h2,
+:root[data-theme='dark'] .category-strip h2,
+:root[data-theme='dark'] h1,
+:root[data-theme='dark'] h2,
+:root[data-theme='dark'] h3 {
+  color: var(--ink);
+}
+:root[data-theme='dark'] .section-heading,
+:root[data-theme='dark'] .page-title {
+  border-bottom-color: var(--line);
+}
+:root[data-theme='dark'] .category {
+  color: var(--blue);
+}
+:root[data-theme='dark'] .home-participation-cta {
+  background:
+    radial-gradient(circle at 100% 0%, rgb(206 17 38 / 30%), transparent 50%),
+    linear-gradient(140deg, #13254a, #0d1a33);
+  border: 1px solid var(--line);
+}
+:root[data-theme='dark'] .home-participation-cta h2 {
+  color: #ffffff;
+}
+:root[data-theme='dark'] .hero {
+  box-shadow: none;
+}
+
+/* Artículo */
+:root[data-theme='dark'] .prose {
+  color: #d5dcea;
+}
+:root[data-theme='dark'] .prose h2,
+:root[data-theme='dark'] .prose h3,
+:root[data-theme='dark'] .prose strong {
+  color: var(--ink);
+}
+:root[data-theme='dark'] .prose a {
+  color: var(--blue);
+}
+:root[data-theme='dark'] .prose blockquote {
+  color: var(--ink);
+  border-color: var(--blue);
+}
+:root[data-theme='dark'] .prose pre {
+  background: #050a14;
+}
+:root[data-theme='dark'] .prose figcaption {
+  color: var(--muted);
+}
+:root[data-theme='dark'] .article-masthead {
+  border-top-color: var(--ink);
+}
+:root[data-theme='dark'] .tags span,
+:root[data-theme='dark'] .share button,
+:root[data-theme='dark'] .share a,
+:root[data-theme='dark'] .author-socials a,
+:root[data-theme='dark'] .footer-social a {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+}
+:root[data-theme='dark'] .share button:hover,
+:root[data-theme='dark'] .author-socials a:hover,
+:root[data-theme='dark'] .footer-social a:hover {
+  background: var(--ink);
+  color: var(--canvas);
+}
+:root[data-theme='dark'] .share .share-native {
+  background: #e7ecf5;
+  border-color: #e7ecf5;
+  color: #0a1120;
+}
+:root[data-theme='dark'] .signature-image {
+  /* Firma en tinta oscura → clara sobre fondo oscuro */
+  mix-blend-mode: screen;
+  filter: invert(1) hue-rotate(180deg);
+}
+:root[data-theme='dark'] .reading-progress {
+  background: var(--blue);
+}
+:root[data-theme='dark'] .ai-summary-button {
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(120deg, #8b5cf6, #3b82f6, #ec4899) border-box;
+}
+:root[data-theme='dark'] .sheet-badge {
+  color: #c4b5fd;
+}
+
+/* Formularios */
+:root[data-theme='dark'] input:not([type='checkbox']):not([type='radio']),
+:root[data-theme='dark'] select,
+:root[data-theme='dark'] textarea {
+  border-color: var(--line-strong);
+  background: var(--canvas);
+  color: var(--ink);
+}
+:root[data-theme='dark'] input::placeholder,
+:root[data-theme='dark'] textarea::placeholder {
+  color: #5f6b80;
+}
+:root[data-theme='dark'] .form label,
+:root[data-theme='dark'] label {
+  color: var(--ink-2);
+}
+:root[data-theme='dark'] .auth-card,
+:root[data-theme='dark'] .form-card,
+:root[data-theme='dark'] .profile-card,
+:root[data-theme='dark'] .profile-section,
+:root[data-theme='dark'] .forum-card,
+:root[data-theme='dark'] .forum-post,
+:root[data-theme='dark'] .forum-composer {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+:root[data-theme='dark'] .auth-divider span {
+  background: var(--canvas);
+  color: var(--muted);
+}
+:root[data-theme='dark'] .google-button,
+:root[data-theme='dark'] .google-auth-button {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+:root[data-theme='dark'] .search-bar {
+  box-shadow: 0 8px 28px rgb(0 0 0 / 35%);
+}
+:root[data-theme='dark'] .change-app-card {
+  box-shadow: 0 24px 60px rgb(0 0 0 / 45%);
+}
+:root[data-theme='dark'] .participation-tile.selected {
+  background: rgb(91 155 255 / 12%);
+}
+
+/* Varios */
+:root[data-theme='dark'] .page-transition-splash {
+  background: var(--canvas);
+}
+:root[data-theme='dark'] .accessibility-panel,
+:root[data-theme='dark'] .accessibility-menu {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+:root[data-theme='dark'] .spinner,
+:root[data-theme='dark'] .loading {
+  color: var(--muted);
+}
+
+/* Acceso: el formulario va sobre el fondo, sin tarjeta */
+:root[data-theme='dark'] .auth-main .auth-card {
+  border: 0;
+  background: transparent;
+}
+
+/* Superficies con blanco fijo heredado (sitio y panel) */
+:root[data-theme='dark']
+  :is(
+    .article-page,
+    .auth-page,
+    .accessibility-panel,
+    .accessibility-font-options button,
+    .accessibility-toggles button,
+    .forum-thread,
+    .forum-guidelines,
+    .forum-compose textarea,
+    .home-empty-content,
+    .pagination button,
+    .modal,
+    .profile-side-stack > section,
+    .publication-state,
+    .search-form input,
+    .settings-form section,
+    .admin-section,
+    .admin-search,
+    .admin-status-select,
+    .admin-forum-list > article,
+    .admin-replies > div,
+    .admin-login > div,
+    .carousel-admin-list article,
+    .editor-main,
+    .editor-side section,
+    .editor-live-preview,
+    .metric-grid > div,
+    .table-wrap,
+    .preview-bar,
+    .privacy-admin-note,
+    .image-preview button,
+    .markdown-toolbar button:hover,
+    .admin-article-list,
+    .admin-quick-grid > *,
+    .rich-editor,
+    .rich-editor-toolbar,
+    .modal-card,
+    .confirm-dialog
+  ) {
+  border-color: var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+:root[data-theme='dark'] .article-page {
+  background-color: transparent;
+}
+:root[data-theme='dark'] .admin-shell,
+:root[data-theme='dark'] .admin-content {
+  background: var(--canvas);
+  color: var(--ink);
+}
+:root[data-theme='dark'] .admin-sidebar,
+:root[data-theme='dark'] .admin-mobile-head,
+:root[data-theme='dark'] .admin-mobile-nav {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+:root[data-theme='dark'] .admin-sidebar nav a,
+:root[data-theme='dark'] .admin-sidebar-foot a,
+:root[data-theme='dark'] .admin-sidebar-foot button {
+  color: var(--ink-2);
+}
+:root[data-theme='dark'] .admin-sidebar nav a.active,
+:root[data-theme='dark'] .admin-sidebar nav a:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+:root[data-theme='dark'] .admin-article-list li {
+  border-color: var(--line);
+}
+:root[data-theme='dark'] .admin-article-list li:hover,
+:root[data-theme='dark'] .admin-article-list li.dragging {
+  background: var(--soft);
+}
+:root[data-theme='dark'] .admin-title h1,
+:root[data-theme='dark'] .admin-article-title {
+  color: var(--ink);
+}
+:root[data-theme='dark'] .tabs button {
+  color: var(--ink-2);
+}
+:root[data-theme='dark'] .tabs button.active {
+  background: var(--soft);
+  color: var(--ink);
+}
+:root[data-theme='dark'] .status-pill.draft {
+  background: var(--soft);
+  color: var(--ink-2);
+}
+:root[data-theme='dark'] table th,
+:root[data-theme='dark'] table td {
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+:root[data-theme='dark'] .rich-editor-content,
+:root[data-theme='dark'] .ProseMirror {
+  color: var(--ink);
+}
+:root[data-theme='dark'] .dots button {
+  background: rgb(255 255 255 / 45%);
+}
+:root[data-theme='dark'] .dots button.active {
+  background: #ffffff;
+}
+:root[data-theme='dark'] .skip-link {
+  background: var(--ink);
+  color: var(--canvas);
+}
+
+:root[data-theme='dark'] .admin-login {
+  background: var(--canvas);
+}

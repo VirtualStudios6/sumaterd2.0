@@ -19,6 +19,19 @@
     <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <script>
+      // Tema claro/oscuro antes de pintar (evita parpadeo).
+      try {
+        var pref = localStorage.getItem('sumaterd:theme')
+        var dark =
+          pref === 'dark' ||
+          (pref !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+        if (dark)
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0b1220')
+      } catch (e) {}
+    </script>
+    <script>
       // El panel admin se instala como app propia (start_url /admin).
       if (location.pathname === '/admin' || location.pathname.indexOf('/admin/') === 0) {
         document.querySelector('link[rel="manifest"]').href = '/admin.webmanifest'

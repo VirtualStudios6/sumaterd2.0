@@ -1,8 +1,11 @@
-import { Outlet, ScrollRestoration } from 'react-router-dom'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { AccessibilityMenu } from '../components/AccessibilityMenu'
 import { Header, MobileTabBar } from '../components/Header'
 import { Footer } from '../components/Footer'
 export function PublicLayout() {
+  const { pathname } = useLocation()
+  // La clave por ruta reinicia la animación de entrada de cada pantalla.
+  const screen = pathname.startsWith('/articulo/') ? 'screen screen-push' : 'screen'
   return (
     <>
       <a className="skip-link" href="#contenido">
@@ -10,7 +13,9 @@ export function PublicLayout() {
       </a>
       <Header />
       <main id="contenido">
-        <Outlet />
+        <div className={screen} key={pathname}>
+          <Outlet />
+        </div>
       </main>
       <Footer />
       <MobileTabBar />

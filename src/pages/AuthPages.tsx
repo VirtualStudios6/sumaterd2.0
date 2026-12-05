@@ -108,7 +108,7 @@ export function LoginPage() {
     }
   }
   return (
-    <AuthShell title="Iniciar sesión" intro="Accede a tu cuenta de lector.">
+    <AuthShell title="Bienvenido de nuevo" intro="Inicia sesión para participar en SumateRD.">
       <Helmet>
         <title>Iniciar sesión — SumateRD</title>
       </Helmet>
@@ -197,7 +197,7 @@ export function RegisterPage() {
     }
   }
   return (
-    <AuthShell title="Crear cuenta" intro="Regístrate para gestionar tu perfil en SumateRD.">
+    <AuthShell title="Crea tu cuenta" intro="Súmate a la comunidad en menos de un minuto.">
       <Helmet>
         <title>Crear cuenta — SumateRD</title>
       </Helmet>
@@ -750,13 +750,32 @@ function AuthShell({
   children: React.ReactNode
 }) {
   return (
-    <div className="auth-page">
-      <div className="auth-intro">
-        <p className="eyebrow">SumateRD</p>
-        <h1>{title}</h1>
-        <p>{intro}</p>
+    <div className="auth-screen">
+      <aside className="auth-brand-panel" aria-hidden="true">
+        <span className="orb blue" />
+        <span className="orb red" />
+        <img src="/brand/logo.png" alt="" width="120" height="56" />
+        <h2>Tu voz construye país.</h2>
+        <ul>
+          <li>
+            <BadgeCheck /> Participa en el foro ciudadano
+          </li>
+          <li>
+            <BadgeCheck /> Súmate a Proyecto Cambio
+          </li>
+          <li>
+            <BadgeCheck /> Guarda tu perfil y tus datos seguros
+          </li>
+        </ul>
+      </aside>
+      <div className="auth-main">
+        <div className="auth-head">
+          <img className="auth-logo" src="/brand/logo.png" alt="SumateRD" width="96" height="44" />
+          <h1>{title}</h1>
+          <p>{intro}</p>
+        </div>
+        <div className="auth-card">{children}</div>
       </div>
-      <div className="auth-card">{children}</div>
     </div>
   )
 }

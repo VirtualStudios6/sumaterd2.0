@@ -5,8 +5,13 @@ import { registerSW } from 'virtual:pwa-register'
 import './styles.css'
 import './design.css'
 import { applyAppMode } from './lib/appMode'
+import { applyTheme, watchSystemTheme } from './lib/theme'
+import './app.css'
+import './dark.css'
 
 applyAppMode()
+applyTheme()
+watchSystemTheme()
 
 const requiredFirebaseValues = [
   import.meta.env.VITE_FIREBASE_API_KEY,

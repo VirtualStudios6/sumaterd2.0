@@ -16,6 +16,7 @@ import {
 import { useEffect, useState } from 'react'
 import { NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Brand } from '../components/Brand'
+import { ThemeSwitchRow } from '../components/ThemeToggle'
 import { Spinner } from '../components/Ui'
 import { useAdmin } from '../features/admin/AdminProvider'
 import '../admin.css'
@@ -83,7 +84,8 @@ export function AdminLayout() {
         </div>
         <UserPen aria-hidden="true" className="admin-user-edit" />
       </NavLink>
-      <a href="/" target="_blank" rel="noreferrer">
+      <ThemeSwitchRow className="admin-theme-row" />
+      <a href="/noticias" target="_blank" rel="noreferrer">
         <ExternalLink /> Ver sitio
       </a>
       <button onClick={signOut}>

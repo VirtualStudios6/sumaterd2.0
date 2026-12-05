@@ -8,6 +8,7 @@ import { ArticleCard, ArticleMeta, CategoryBadge, FitImage } from '../components
 import { EmptyState, ErrorState, Spinner } from '../components/Ui'
 import { db } from '../firebase/client'
 import { CATEGORIES, isPublicCategory } from '../lib/constants'
+import { useRevealOnScroll } from '../lib/reveal'
 import { getFeedArticles } from '../services/articles'
 import type { Article, CarouselPanel } from '../types'
 
@@ -129,6 +130,10 @@ export function HomePage() {
       })
       .finally(() => setLoading(false))
   }, [])
+  useRevealOnScroll(
+    '.home .lead-story, .home .secondary-stories .article-card, .home .latest .article-card, .home .section-heading, .home .category-strip a, .home .home-participation-cta',
+    [loading, articles.length],
+  )
   // Con orden manual, el primero del feed es la portada; si no, se usa el destacado.
   const main = (manualOrder ? undefined : articles.find((a) => a.featured)) || articles[0]
   const rest = articles.filter((a) => a.id !== main?.id)

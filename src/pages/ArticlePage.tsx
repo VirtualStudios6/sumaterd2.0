@@ -13,6 +13,7 @@ import {
   ShareButtons,
   signatureFor,
 } from '../components/ArticleParts'
+import { AiSummaryButton, ArticleAppBar } from '../components/ArticleAppBar'
 import { AuthorBox } from '../components/AuthorParts'
 import { EmptyState, ErrorState, Spinner } from '../components/Ui'
 import { isPublicCategory, SITE_URL } from '../lib/constants'
@@ -94,6 +95,7 @@ export function ArticlePage() {
   }
   return (
     <article className="article-page">
+      <ArticleAppBar title={article.title} url={url} />
       <ReadingProgress />
       <Helmet>
         <title>{article.seoTitle || article.title} — SumateRD</title>
@@ -117,6 +119,9 @@ export function ArticlePage() {
         <h1>{article.title}</h1>
         <p className="dek">{article.summary}</p>
         <ArticleMeta article={article} />
+        <div className="article-tools">
+          <AiSummaryButton />
+        </div>
       </header>
       {article.coverImage && (
         <figure className="article-cover container">

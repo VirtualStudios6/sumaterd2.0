@@ -58,7 +58,7 @@ export function Footer() {
         </div>
         <nav aria-label="Secciones">
           <strong>Secciones</strong>
-          <Link to="/">Inicio</Link>
+          <Link to="/noticias">Noticias</Link>
           {CATEGORIES.map((c) => (
             <Link key={c.slug} to={`/categoria/${c.slug}`}>
               {c.name}

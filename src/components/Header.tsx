@@ -19,6 +19,7 @@ import { isInstalledApp } from '../lib/appMode'
 import { CATEGORIES } from '../lib/constants'
 import { logoutUser } from '../services/auth'
 import { Brand } from './Brand'
+import { ThemeSwitchRow, ThemeToggle } from './ThemeToggle'
 
 // Para activar una red, pon su URL en `href`.
 const SOCIAL_LINKS = [
@@ -80,9 +81,17 @@ export function Header() {
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="header-main container">
-        <Brand />
+        <button
+          className="icon-button mobile-only header-menu-button"
+          aria-label="Abrir menú"
+          aria-expanded={open}
+          onClick={() => setOpen(true)}
+        >
+          <Menu />
+        </button>
+        <Brand to="/noticias" />
         <nav className="desktop-nav" aria-label="Navegación principal">
-          <NavLink to="/" end>
+          <NavLink to="/noticias" end>
             Inicio
           </NavLink>
           {CATEGORIES.map((c) => (
@@ -95,9 +104,10 @@ export function Header() {
           <Link className="text-button desktop-only header-app-link" to="/app">
             <Download aria-hidden="true" /> App
           </Link>
-          <Link className="icon-button desktop-only" to="/buscar" aria-label="Buscar">
+          <Link className="icon-button" to="/buscar" aria-label="Buscar">
             <Search />
           </Link>
+          <ThemeToggle />
           {user ? (
             <>
               <Link to="/perfil" className="user-link desktop-only">
@@ -117,14 +127,6 @@ export function Header() {
               </Link>
             </>
           )}
-          <button
-            className="icon-button mobile-only"
-            aria-label="Abrir menú"
-            aria-expanded={open}
-            onClick={() => setOpen(true)}
-          >
-            <Menu />
-          </button>
         </div>
       </div>
       <div className="social-strip">
@@ -156,7 +158,7 @@ export function Header() {
             onClick={(event) => event.stopPropagation()}
           >
             <div className="drawer-head">
-              <Brand />
+              <Brand to="/noticias" />
               <button
                 className="icon-button"
                 onClick={() => setOpen(false)}
@@ -166,7 +168,7 @@ export function Header() {
               </button>
             </div>
             <nav>
-              <NavLink to="/" end>
+              <NavLink to="/noticias" end>
                 Inicio
               </NavLink>
               {CATEGORIES.filter((c) => !DRAWER_HIDDEN.includes(c.slug)).map((c) => (
@@ -196,6 +198,24 @@ export function Header() {
                 </>
               )}
             </div>
+            <ThemeSwitchRow className="drawer-theme" />
+            <div className="drawer-social" aria-label="Redes sociales">
+              <span>Síguenos</span>
+              <div>
+                {SOCIAL_LINKS.filter(({ href }) => href).map(({ label, href, className, icon }) => (
+                  <a
+                    key={label}
+                    className={`social-strip-icon ${className}`}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${label} de SumateRD (se abre en una pestaña nueva)`}
+                  >
+                    {icon}
+                  </a>
+                ))}
+              </div>
+            </div>
             <nav className="drawer-legal" aria-label="Información">
               <Link to="/sobre-nosotros">Sobre nosotros</Link>
               <Link to="/privacidad">Privacidad</Link>
@@ -212,7 +232,7 @@ export function Header() {
 export function MobileTabBar() {
   const { user } = useAuth()
   const tabs = [
-    { to: '/', label: 'Inicio', icon: Home, end: true },
+    { to: '/noticias', label: 'Inicio', icon: Home, end: true },
     { to: '/categoria/opinion', label: 'Foro', icon: MessageCircle },
     { to: '/categoria/cambio', label: 'Cambio', icon: Vote },
     { to: '/buscar', label: 'Buscar', icon: Search },

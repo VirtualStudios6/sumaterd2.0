@@ -2,6 +2,7 @@ import { lazy, Suspense, type ComponentType } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { PageTransitionSplash } from '../components/PageTransitionSplash'
 import { PublicLayout } from '../layouts/PublicLayout'
+import { isInstalledApp } from '../lib/appMode'
 
 function lazyPage<T extends ComponentType>(loader: () => Promise<{ default: T }>) {
   return lazy(loader)
@@ -12,6 +13,9 @@ function RouteLoadingFallback() {
 }
 
 const HomePage = lazyPage(() => import('../pages/HomePage').then((m) => ({ default: m.HomePage })))
+const LandingPage = lazyPage(() =>
+  import('../pages/LandingPage').then((m) => ({ default: m.LandingPage })),
+)
 const CategoryPage = lazyPage(() =>
   import('../pages/CategoryPage').then((m) => ({ default: m.CategoryPage })),
 )
@@ -105,15 +109,20 @@ const wait = (node: React.ReactNode) => (
   <Suspense fallback={<RouteLoadingFallback />}>{node}</Suspense>
 )
 
+// En la app instalada se entra directo al portal; en la web, la landing da la bienvenida.
+function LandingGate() {
+  return isInstalledApp() ? <Navigate to="/noticias" replace /> : wait(<LandingPage />)
+}
+
 const routes = [
+  { path: '/', element: <LandingGate /> },
   {
-    path: '/',
     element: <PublicLayout />,
     children: [
-      { index: true, element: wait(<HomePage />) },
+      { path: 'noticias', element: wait(<HomePage />) },
       { path: 'categoria/opinion', element: wait(<ForumPage />) },
       { path: 'categoria/politica', element: <Navigate to="/categoria/sociedad" replace /> },
-      { path: 'categoria/actualidad', element: <Navigate to="/" replace /> },
+      { path: 'categoria/actualidad', element: <Navigate to="/noticias" replace /> },
       { path: 'categoria/cambio', element: wait(<ChangePage />) },
       { path: 'categoria/economia', element: <Navigate to="/categoria/cambio" replace /> },
       { path: 'categoria/:slug', element: wait(<CategoryPage />) },

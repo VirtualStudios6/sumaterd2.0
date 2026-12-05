@@ -18,6 +18,7 @@ const DEFAULT_DESCRIPTION = 'SumateRD: opinión, sociedad y actualidad de Repúb
 const DEFAULT_IMAGE = `${siteUrl}/icons/icon-512.png`
 
 const STATIC_ROUTES = [
+  ['noticias', 'Noticias', 'Opinión, sociedad y actualidad de República Dominicana.'],
   ['categoria/opinion', 'Opinión', 'Un foro abierto para conversar con respeto.'],
   [
     'categoria/sociedad',

@@ -65,7 +65,7 @@ export function ArticleMasthead({ article }: { article: Article }) {
   const { siteName, tagline } = useSiteSettings()
   return (
     <div className="article-masthead">
-      <Link to="/" className="article-masthead-brand" aria-label={`${siteName}, inicio`}>
+      <Link to="/noticias" className="article-masthead-brand" aria-label={`${siteName}, inicio`}>
         <img src={`${import.meta.env.BASE_URL}brand/logo.png`} alt="" width="96" height="44" />
         <span>
           <strong>{siteName}</strong>
