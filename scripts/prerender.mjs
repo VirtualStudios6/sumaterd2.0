@@ -33,6 +33,9 @@ const STATIC_ROUTES = [
   ['buscar', 'Buscar', DEFAULT_DESCRIPTION],
   ['login', 'Iniciar sesión', DEFAULT_DESCRIPTION],
   ['registro', 'Crear cuenta', DEFAULT_DESCRIPTION],
+  // start_url de la app de escritorio del admin (robots.txt ya excluye /admin).
+  ['admin', 'Administración', DEFAULT_DESCRIPTION],
+  ['admin/login', 'Administración', DEFAULT_DESCRIPTION],
 ]
 
 const escapeHtml = (value) =>
