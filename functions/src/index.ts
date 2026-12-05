@@ -337,6 +337,7 @@ type AdminProfileData = {
   role: string
   photoUrl: string
   signature: string
+  signatureImageUrl: string
 }
 
 async function readAdminProfile(uid: string, token?: Record<string, unknown>) {
@@ -352,6 +353,7 @@ async function readAdminProfile(uid: string, token?: Record<string, unknown>) {
     role: String(data.role || ''),
     photoUrl: String(data.photoUrl || '') || String(token?.picture || ''),
     signature: String(data.signature || ''),
+    signatureImageUrl: String(data.signatureImageUrl || ''),
   } satisfies AdminProfileData
 }
 
@@ -379,13 +381,15 @@ export const adminProfile = onCall({ cors: true }, async (request) => {
   const displayName = cleanText(input.displayName, 80)
   const photoUrl = cleanText(input.photoUrl, 2000)
   if (displayName.length < 2) throw new HttpsError('invalid-argument', 'Escribe tu nombre.')
-  if (photoUrl && !/^https:\/\//i.test(photoUrl))
-    throw new HttpsError('invalid-argument', 'Foto inválida.')
+  const signatureImageUrl = cleanText(input.signatureImageUrl, 2000)
+  if ([photoUrl, signatureImageUrl].some((url) => url && !/^https:\/\//i.test(url)))
+    throw new HttpsError('invalid-argument', 'Imagen inválida.')
   const profile: AdminProfileData = {
     displayName,
     role: cleanText(input.role, 80),
     photoUrl,
     signature: cleanText(input.signature, 280),
+    signatureImageUrl,
   }
   await db
     .doc(`adminProfiles/${uid}`)
@@ -404,6 +408,7 @@ export const adminProfile = onCall({ cors: true }, async (request) => {
         'publisher.role': profile.role,
         'publisher.photoUrl': profile.photoUrl,
         'publisher.signature': profile.signature,
+        'publisher.signatureImageUrl': profile.signatureImageUrl,
       }),
     )
     await batch.commit()

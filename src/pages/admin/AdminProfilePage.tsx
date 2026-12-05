@@ -7,7 +7,13 @@ import { useAdmin } from '../../features/admin/AdminProvider'
 import { getAdminProfile, saveAdminProfile } from '../../services/admin'
 import type { AdminProfile } from '../../types'
 
-const blank: AdminProfile = { displayName: '', role: '', photoUrl: '', signature: '' }
+const blank: AdminProfile = {
+  displayName: '',
+  role: '',
+  photoUrl: '',
+  signature: '',
+  signatureImageUrl: '',
+}
 
 export function AdminProfilePage() {
   const { user, setProfile } = useAdmin()
@@ -104,6 +110,7 @@ export function AdminProfilePage() {
                 role: draft.role,
                 photoUrl: draft.photoUrl,
                 signature: draft.signature,
+                signatureImageUrl: draft.signatureImageUrl,
               }}
             />
           </div>
@@ -120,6 +127,21 @@ export function AdminProfilePage() {
               onChange={(url) => set('photoUrl', url)}
             />
             <small className="side-hint">Cuadrada, al menos 400 × 400 px.</small>
+          </section>
+          <section>
+            <h2>Firma manuscrita</h2>
+            <ImageUploader
+              value={draft.signatureImageUrl || ''}
+              alt={`Firma de ${draft.displayName}`}
+              area="authors"
+              ownerId={`admin-${user?.uid || 'perfil'}`}
+              kind="signature"
+              onChange={(url) => set('signatureImageUrl', url)}
+            />
+            <small className="side-hint">
+              Imagen de tu firma en tinta oscura sobre fondo blanco (PNG o JPG). El fondo blanco se
+              funde con la página.
+            </small>
           </section>
           <section>
             <button className="button full" type="submit" disabled={saving}>

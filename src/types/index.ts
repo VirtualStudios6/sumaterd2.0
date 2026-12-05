@@ -38,6 +38,8 @@ export interface ArticlePublisher {
   role?: string
   photoUrl?: string
   signature?: string
+  /** Imagen de la firma manuscrita */
+  signatureImageUrl?: string
 }
 
 /** Perfil del administrador (nombre, cargo, foto y firma de sus publicaciones) */
@@ -46,6 +48,7 @@ export interface AdminProfile {
   role: string
   photoUrl: string
   signature: string
+  signatureImageUrl?: string
   email?: string
 }
 

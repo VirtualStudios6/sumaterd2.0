@@ -55,6 +55,14 @@ export function ArticleSignature({ publisher }: { publisher: ArticlePublisher })
           {publisher.role ? `${publisher.role} · ${siteName}` : siteName}
         </small>
         {publisher.signature && <p className="signature-text">{publisher.signature}</p>}
+        {publisher.signatureImageUrl && (
+          <img
+            className="signature-image"
+            src={publisher.signatureImageUrl}
+            alt={`Firma de ${publisher.name}`}
+            loading="lazy"
+          />
+        )}
       </div>
     </aside>
   )
