@@ -131,10 +131,6 @@ export function ArticleEditorPage() {
       setError('Para publicar completa el resumen y el contenido.')
       return
     }
-    if (status === 'published' && draft.coverImage && !draft.coverImageAlt.trim()) {
-      setError('Describe la imagen de portada (texto alternativo) antes de publicar.')
-      return
-    }
     setSaveState('saving')
     setError('')
     try {
@@ -182,6 +178,7 @@ export function ArticleEditorPage() {
     {
       label: 'Texto alternativo de portada',
       done: !draft.coverImage || Boolean(draft.coverImageAlt.trim()),
+      optional: true,
     },
   ]
   const publishReady = Boolean(
@@ -189,8 +186,7 @@ export function ArticleEditorPage() {
     draft.slug.trim() &&
     draft.summary.trim() &&
     draft.content.trim() &&
-    draft.category &&
-    (!draft.coverImage || draft.coverImageAlt.trim()),
+    draft.category,
   )
   const seoTitle = draft.seoTitle || draft.title || 'Título del artículo'
   const seoDescription =
@@ -415,12 +411,11 @@ export function ArticleEditorPage() {
             />
             {draft.coverImage && (
               <label>
-                Texto alternativo
+                Texto alternativo <small>(opcional)</small>
                 <input
                   value={draft.coverImageAlt}
                   onChange={(e) => update('coverImageAlt', e.target.value)}
                   placeholder="Describe la imagen para lectores con discapacidad visual"
-                  required
                 />
               </label>
             )}
