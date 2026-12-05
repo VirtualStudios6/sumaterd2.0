@@ -8,7 +8,7 @@ import { ArticleCard, ArticleMeta, CategoryBadge } from '../components/ArticlePa
 import { EmptyState, ErrorState, Spinner } from '../components/Ui'
 import { db } from '../firebase/client'
 import { CATEGORIES, isPublicCategory } from '../lib/constants'
-import { getPublishedArticles } from '../services/articles'
+import { getFeedArticles } from '../services/articles'
 import type { Article, CarouselPanel } from '../types'
 
 function HeroCarousel({ panels }: { panels: CarouselPanel[] }) {
@@ -97,17 +97,19 @@ export function HomePage() {
   const settings = useSiteSettings()
   const [articles, setArticles] = useState<Article[]>([])
   const [panels, setPanels] = useState<CarouselPanel[]>([])
+  const [manualOrder, setManualOrder] = useState(false)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
   useEffect(() => {
     Promise.allSettled([
-      getPublishedArticles({ pageSize: 30 }),
+      getFeedArticles(30),
       getDocs(
         query(collection(db, 'carousel'), where('active', '==', true), orderBy('order'), limit(8)),
       ),
     ])
       .then(([articleResult, panelResult]) => {
         if (articleResult.status === 'fulfilled') {
+          setManualOrder(articleResult.value.manuallyOrdered)
           setArticles(
             articleResult.value.articles
               .filter((article) => isPublicCategory(article.category))
@@ -127,11 +129,12 @@ export function HomePage() {
       })
       .finally(() => setLoading(false))
   }, [])
-  const main = articles.find((a) => a.featured) || articles[0]
+  // Con orden manual, el primero del feed es la portada; si no, se usa el destacado.
+  const main = (manualOrder ? undefined : articles.find((a) => a.featured)) || articles[0]
   const rest = articles.filter((a) => a.id !== main?.id)
   const categoryDetails: Record<string, string> = {
     opinion: 'Un foro abierto para conversar con respeto.',
-    sociedad: 'Historias sobre comunidades y vida cotidiana.',
+    sociedad: 'Comunidades, vida cotidiana y la política que nos afecta.',
     cultura: 'Arte, música, tradiciones e identidad dominicana.',
     cambio: 'Ideas y participación para construir una nueva opción.',
   }

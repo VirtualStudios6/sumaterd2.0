@@ -1,9 +1,25 @@
-import { Edit3, ExternalLink, Eye, FileText, Plus, Search, Star, Trash2 } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import {
+  Edit3,
+  ExternalLink,
+  Eye,
+  FileText,
+  GripVertical,
+  Plus,
+  Search,
+  Star,
+  Trash2,
+} from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { KeyboardEvent, PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { categoryName } from '../../components/ArticleParts'
 import { ConfirmDialog, ErrorState, Notice, Spinner } from '../../components/Ui'
-import { deleteAdminArticle, getAdminArticles } from '../../services/articles'
+import {
+  compareFeedOrder,
+  deleteAdminArticle,
+  getAdminArticles,
+  reorderFeedArticles,
+} from '../../services/articles'
 import type { Article, ArticleStatus } from '../../types'
 import { formatDate, toDate } from '../../utils/date'
 
@@ -22,6 +38,10 @@ export function ArticlesAdminPage() {
   const [message, setMessage] = useState('')
   const [deleting, setDeleting] = useState<Article | null>(null)
   const [deletingId, setDeletingId] = useState('')
+  const [dragId, setDragId] = useState('')
+  const [savingOrder, setSavingOrder] = useState(false)
+  const listRef = useRef<HTMLUListElement>(null)
+  const dragStartOrder = useRef('')
   const load = useCallback(() => {
     setLoading(true)
     setError('')
@@ -47,12 +67,91 @@ export function ArticlesAdminPage() {
   )
   const visible = useMemo(() => {
     const needle = term.trim().toLowerCase()
-    return articles.filter(
+    const items = articles.filter(
       (a) =>
         (status === 'all' || a.status === status) &&
         `${a.title} ${categoryName(a.category)} ${a.authorName}`.toLowerCase().includes(needle),
     )
+    return status === 'published' ? [...items].sort(compareFeedOrder) : items
   }, [articles, status, term])
+  // Solo se puede ordenar el feed en la pestaña Publicados y sin búsqueda activa.
+  const sortable = status === 'published' && !term.trim()
+  const publishedIds = useCallback(
+    (items: Article[]) =>
+      items
+        .filter((a) => a.status === 'published')
+        .sort(compareFeedOrder)
+        .map((a) => a.id),
+    [],
+  )
+  /** Mueve un artículo publicado a una nueva posición del feed (solo estado local). */
+  const moveTo = (id: string, target: number) => {
+    setArticles((current) => {
+      const ids = publishedIds(current)
+      const from = ids.indexOf(id)
+      const to = Math.max(0, Math.min(ids.length - 1, target))
+      if (from === -1 || from === to) return current
+      ids.splice(to, 0, ...ids.splice(from, 1))
+      const position = new Map(ids.map((itemId, index) => [itemId, index]))
+      return current.map((a) => (position.has(a.id) ? { ...a, feedOrder: position.get(a.id) } : a))
+    })
+  }
+  const saveOrder = async (ids: string[]) => {
+    setSavingOrder(true)
+    setError('')
+    try {
+      await reorderFeedArticles(ids)
+      setMessage('Orden del feed guardado.')
+    } catch {
+      setError('No se pudo guardar el nuevo orden. Intenta nuevamente.')
+      load()
+    } finally {
+      setSavingOrder(false)
+    }
+  }
+  const onHandleDown = (e: PointerEvent<HTMLButtonElement>, id: string) => {
+    if (!sortable || savingOrder) return
+    e.preventDefault()
+    e.currentTarget.setPointerCapture(e.pointerId)
+    dragStartOrder.current = publishedIds(articles).join(',')
+    setDragId(id)
+    setMessage('')
+  }
+  const onHandleMove = (e: PointerEvent<HTMLButtonElement>) => {
+    if (!dragId || !listRef.current) return
+    const rows = [...listRef.current.querySelectorAll<HTMLLIElement>('li[data-id]')]
+    let target = rows.length - 1
+    for (let i = 0; i < rows.length; i++) {
+      const rect = rows[i].getBoundingClientRect()
+      if (e.clientY < rect.top + rect.height / 2) {
+        target = i
+        break
+      }
+    }
+    const from = rows.findIndex((row) => row.dataset.id === dragId)
+    if (target !== from) moveTo(dragId, target)
+  }
+  const onHandleUp = () => {
+    if (!dragId) return
+    setDragId('')
+    const ids = publishedIds(articles)
+    if (ids.join(',') !== dragStartOrder.current) void saveOrder(ids)
+  }
+  const onHandleKey = (e: KeyboardEvent<HTMLButtonElement>, id: string, index: number) => {
+    if (!sortable || savingOrder) return
+    const target = e.key === 'ArrowUp' ? index - 1 : e.key === 'ArrowDown' ? index + 1 : null
+    if (target === null || target < 0 || target >= visible.length) return
+    e.preventDefault()
+    const ids = publishedIds(articles)
+    ids.splice(target, 0, ...ids.splice(index, 1))
+    moveTo(id, target)
+    void saveOrder(ids)
+    requestAnimationFrame(() =>
+      listRef.current
+        ?.querySelector<HTMLButtonElement>(`li[data-id="${id}"] .drag-handle`)
+        ?.focus(),
+    )
+  }
   const confirmDelete = async () => {
     if (!deleting) return
     setDeletingId(deleting.id)
@@ -104,14 +203,37 @@ export function ArticlesAdminPage() {
           />
         </label>
       </div>
+      {sortable && visible.length > 1 && (
+        <p className="feed-order-hint">
+          <GripVertical aria-hidden="true" /> Arrastra los artículos para definir su importancia en
+          la portada. El primero aparece como artículo principal.
+          {savingOrder && <span> Guardando…</span>}
+        </p>
+      )}
       {message && <Notice>{message}</Notice>}
       {error && <ErrorState message={error} />}
       {loading ? (
         <Spinner />
       ) : visible.length ? (
-        <ul className="admin-article-list">
-          {visible.map((a) => (
-            <li key={a.id}>
+        <ul className={`admin-article-list${sortable ? ' sortable' : ''}`} ref={listRef}>
+          {visible.map((a, index) => (
+            <li key={a.id} data-id={a.id} className={dragId === a.id ? 'dragging' : undefined}>
+              {sortable && (
+                <button
+                  type="button"
+                  className="drag-handle"
+                  aria-label={`Posición ${index + 1} en el feed: ${a.title}. Usa flechas arriba y abajo para mover`}
+                  title="Arrastrar para ordenar"
+                  onPointerDown={(e) => onHandleDown(e, a.id)}
+                  onPointerMove={onHandleMove}
+                  onPointerUp={onHandleUp}
+                  onPointerCancel={onHandleUp}
+                  onKeyDown={(e) => onHandleKey(e, a.id, index)}
+                >
+                  <span className="feed-position">{index + 1}</span>
+                  <GripVertical aria-hidden="true" />
+                </button>
+              )}
               <Link
                 className="admin-article-thumb"
                 to={`/admin/articles/${a.id}/edit`}

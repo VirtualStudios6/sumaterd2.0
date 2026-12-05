@@ -12,6 +12,7 @@ import {
 import { httpsCallable } from 'firebase/functions'
 import { db, functions } from '../firebase/client'
 import type { Article, ArticleStatus, CategorySlug } from '../types'
+import { toDate } from '../utils/date'
 
 const fromDoc = (snap: DocumentSnapshot) => ({ id: snap.id, ...snap.data() }) as Article
 
@@ -30,6 +31,49 @@ export async function getPublishedArticles(
   if (options.cursor) constraints.push(startAfter(options.cursor))
   const snap = await getDocs(query(collection(db, 'articles'), ...constraints))
   return { articles: snap.docs.map(fromDoc), cursor: snap.docs.at(-1) }
+}
+
+/** Compara artículos según el orden del feed definido en el admin. */
+export function compareFeedOrder(a: Article, b: Article) {
+  const ao = typeof a.feedOrder === 'number' ? a.feedOrder : Number.POSITIVE_INFINITY
+  const bo = typeof b.feedOrder === 'number' ? b.feedOrder : Number.POSITIVE_INFINITY
+  if (ao !== bo) return ao - bo
+  return (toDate(b.publishedAt)?.getTime() ?? 0) - (toDate(a.publishedAt)?.getTime() ?? 0)
+}
+
+/**
+ * Artículos de portada: primero los ordenados manualmente (feedOrder),
+ * luego los recientes que aún no tienen posición.
+ */
+export async function getFeedArticles(pageSize = 30) {
+  const published = collection(db, 'articles')
+  const [ordered, recent] = await Promise.all([
+    getDocs(
+      query(
+        published,
+        where('status', '==', 'published'),
+        orderBy('feedOrder', 'asc'),
+        limit(pageSize),
+      ),
+    ).catch(() => null),
+    getDocs(
+      query(
+        published,
+        where('status', '==', 'published'),
+        orderBy('publishedAt', 'desc'),
+        limit(pageSize),
+      ),
+    ),
+  ])
+  const byId = new Map<string, Article>()
+  for (const snap of [...(ordered?.docs ?? []), ...recent.docs]) byId.set(snap.id, fromDoc(snap))
+  const articles = [...byId.values()].sort(compareFeedOrder)
+  return { articles, manuallyOrdered: articles.some((a) => typeof a.feedOrder === 'number') }
+}
+
+export async function reorderFeedArticles(ids: string[]) {
+  const call = httpsCallable(functions, 'adminArticles')
+  await call({ action: 'reorder', ids })
 }
 
 export async function getArticleBySlug(slug: string) {
