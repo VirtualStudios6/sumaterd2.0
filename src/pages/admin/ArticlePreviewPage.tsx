@@ -6,16 +6,25 @@ import {
   ArticleSignature,
   CategoryBadge,
   MarkdownContent,
-  publisherOf,
+  signatureFor,
 } from '../../components/ArticleParts'
+import { AuthorBox } from '../../components/AuthorParts'
+import { getAuthorById } from '../../services/authors'
 import { useAdmin } from '../../features/admin/AdminProvider'
 import { ErrorState, Spinner } from '../../components/Ui'
 import { getArticleById } from '../../services/articles'
-import type { Article } from '../../types'
+import type { Article, Author } from '../../types'
 export function ArticlePreviewPage() {
   const { id = '' } = useParams()
   const [article, setArticle] = useState<Article | null>()
   const { profile } = useAdmin()
+  const [author, setAuthor] = useState<Author | null>(null)
+  useEffect(() => {
+    if (!article?.authorProfileId) return setAuthor(null)
+    getAuthorById(article.authorProfileId)
+      .then(setAuthor)
+      .catch(() => setAuthor(null))
+  }, [article?.authorProfileId])
   useEffect(() => {
     getArticleById(id)
       .then(setArticle)
@@ -47,12 +56,15 @@ export function ArticlePreviewPage() {
         <div className="narrow">
           <MarkdownContent content={article.content} />
           <ArticleSignature
-            publisher={
-              article.publisher?.name || !profile
-                ? publisherOf(article)
-                : { ...profile, name: profile.displayName }
-            }
+            {...(author || article.publisher?.name || !profile
+              ? signatureFor(article, author)
+              : {
+                  publisher: { ...profile, name: profile.displayName },
+                  label: 'Publicado por',
+                  showPhoto: true,
+                })}
           />
+          {author && <AuthorBox author={author} />}
         </div>
       </article>
     </>

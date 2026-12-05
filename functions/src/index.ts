@@ -496,6 +496,7 @@ export const adminAuthors = onCall({ cors: true }, async (request) => {
         role: cleanText(input.role, 120),
         bio: cleanText(input.bio, 1500),
         photoUrl: cleanText(input.photoUrl, 2000),
+        signatureImageUrl: cleanText(input.signatureImageUrl, 2000),
         socials: {
           instagram: cleanUrl(socials.instagram),
           facebook: cleanUrl(socials.facebook),

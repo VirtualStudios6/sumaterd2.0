@@ -6,7 +6,7 @@ import rehypeSanitize from 'rehype-sanitize'
 import remarkGfm from 'remark-gfm'
 import { useSiteSettings } from '../app/SiteSettingsProvider'
 import { CATEGORIES } from '../lib/constants'
-import type { Article, ArticlePublisher } from '../types'
+import type { Article, ArticlePublisher, Author } from '../types'
 import { formatDate } from '../utils/date'
 
 export function categoryName(slug: string) {
@@ -37,19 +37,29 @@ export function ArticleMasthead({ article }: { article: Article }) {
 }
 
 /** Firma de quien publica, al final del artículo. */
-export function ArticleSignature({ publisher }: { publisher: ArticlePublisher }) {
+export function ArticleSignature({
+  publisher,
+  label = 'Publicado por',
+  showPhoto = true,
+}: {
+  publisher: ArticlePublisher
+  label?: string
+  showPhoto?: boolean
+}) {
   const { siteName } = useSiteSettings()
   return (
     <aside className="article-signature" aria-label="Firma de la publicación">
-      <span className="signature-photo">
-        {publisher.photoUrl ? (
-          <img src={publisher.photoUrl} alt="" width="56" height="56" loading="lazy" />
-        ) : (
-          <UserRound aria-hidden="true" />
-        )}
-      </span>
+      {showPhoto && (
+        <span className="signature-photo">
+          {publisher.photoUrl ? (
+            <img src={publisher.photoUrl} alt="" width="56" height="56" loading="lazy" />
+          ) : (
+            <UserRound aria-hidden="true" />
+          )}
+        </span>
+      )}
       <div>
-        <span className="signature-label">Publicado por</span>
+        <span className="signature-label">{label}</span>
         <strong className="signature-name">{publisher.name}</strong>
         <small className="signature-role">
           {publisher.role ? `${publisher.role} · ${siteName}` : siteName}
@@ -68,11 +78,33 @@ export function ArticleSignature({ publisher }: { publisher: ArticlePublisher })
   )
 }
 
-/** Firma del artículo: el perfil del admin que publicó o, si no existe, el autor. */
-export function publisherOf(article: Article): ArticlePublisher {
-  return article.publisher?.name
-    ? article.publisher
-    : { name: article.authorName || 'Redacción SumateRD' }
+/**
+ * Firma que cierra el artículo. Si tiene perfil de autor, firma el autor (con su firma
+ * manuscrita); si no, firma el administrador que lo publicó.
+ */
+export function signatureFor(
+  article: Article,
+  author?: Author | null,
+): { publisher: ArticlePublisher; label: string; showPhoto: boolean } {
+  if (author)
+    return {
+      publisher: {
+        name: author.name,
+        role: author.role,
+        photoUrl: author.photoUrl,
+        signatureImageUrl: author.signatureImageUrl,
+      },
+      label: 'Firmado por',
+      // La foto ya aparece en la ficha del autor justo debajo.
+      showPhoto: false,
+    }
+  return {
+    publisher: article.publisher?.name
+      ? article.publisher
+      : { name: article.authorName || 'Redacción SumateRD' },
+    label: 'Publicado por',
+    showPhoto: true,
+  }
 }
 
 export function ArticleMeta({ article, compact = false }: { article: Article; compact?: boolean }) {

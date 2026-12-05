@@ -180,6 +180,8 @@ export interface Author {
   role: string
   bio: string
   photoUrl: string
+  /** Imagen de la firma manuscrita que cierra sus artículos */
+  signatureImageUrl?: string
   socials: AuthorSocials
   publishedCount?: number
   createdAt?: Timestamp | Date | string | null

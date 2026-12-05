@@ -8,9 +8,9 @@ import {
   ArticleSignature,
   CategoryBadge,
   MarkdownContent,
-  publisherOf,
   ReadingProgress,
   ShareButtons,
+  signatureFor,
 } from '../components/ArticleParts'
 import { AuthorBox } from '../components/AuthorParts'
 import { EmptyState, ErrorState, Spinner } from '../components/Ui'
@@ -137,7 +137,9 @@ export function ArticlePage() {
             ))}
           </div>
         )}
-        <ArticleSignature publisher={publisherOf(article)} />
+        {(!article.authorProfileId || author) && (
+          <ArticleSignature {...signatureFor(article, author)} />
+        )}
         <ShareButtons title={article.title} url={url} />
         {author && <AuthorBox author={author} />}
       </div>

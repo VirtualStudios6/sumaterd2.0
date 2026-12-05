@@ -153,6 +153,21 @@ export function AuthorEditorPage() {
             <small className="side-hint">Cuadrada, al menos 400 × 400 px.</small>
           </section>
           <section>
+            <h2>Firma manuscrita</h2>
+            <ImageUploader
+              value={draft.signatureImageUrl || ''}
+              alt={`Firma de ${draft.name}`}
+              area="authors"
+              ownerId={ownerId}
+              kind="signature"
+              onChange={(url) => set('signatureImageUrl', url)}
+            />
+            <small className="side-hint">
+              Aparece al final de cada artículo de este autor. Tinta oscura sobre fondo blanco (PNG
+              o JPG); el fondo blanco se funde con la página.
+            </small>
+          </section>
+          <section>
             <button className="button full" type="submit" disabled={saving}>
               {saving ? 'Guardando…' : 'Guardar autor'}
             </button>
