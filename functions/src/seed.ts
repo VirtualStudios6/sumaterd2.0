@@ -8,7 +8,7 @@ if (!process.env.FIRESTORE_EMULATOR_HOST) {
 
 const categories = [
   ['opinion', 'Opinión'],
-  ['sociedad', 'Sociedad'],
+  ['sociedad', 'Sociedad y Política'],
   ['cambio', 'Cambio'],
 ]
 const topics = [

@@ -8,6 +8,7 @@ import {
   MessageSquareText,
   PenSquare,
   Settings,
+  UserPen,
   UserRoundCog,
   Vote,
   X,
@@ -20,7 +21,7 @@ import { useAdmin } from '../features/admin/AdminProvider'
 import '../admin.css'
 
 export function AdminLayout() {
-  const { authenticated, loading, logout, user } = useAdmin()
+  const { authenticated, loading, logout, user, profile } = useAdmin()
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
@@ -68,13 +69,20 @@ export function AdminLayout() {
   )
   const foot = (
     <div className="admin-sidebar-foot">
-      <div className="admin-user">
-        <span aria-hidden="true">{email.charAt(0) || 'A'}</span>
+      <NavLink to="/admin/profile" className="admin-user" title="Editar mi perfil">
+        <span aria-hidden="true">
+          {profile?.photoUrl ? (
+            <img src={profile.photoUrl} alt="" width="32" height="32" />
+          ) : (
+            (profile?.displayName || email).charAt(0).toUpperCase() || 'A'
+          )}
+        </span>
         <div>
-          <strong>Administrador</strong>
-          <small>{email}</small>
+          <strong>{profile?.displayName || 'Administrador'}</strong>
+          <small>{profile?.role || email}</small>
         </div>
-      </div>
+        <UserPen aria-hidden="true" className="admin-user-edit" />
+      </NavLink>
       <a href="/" target="_blank" rel="noreferrer">
         <ExternalLink /> Ver sitio
       </a>

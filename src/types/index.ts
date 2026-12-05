@@ -20,12 +20,33 @@ export interface Article {
   keywords: string[]
   status: ArticleStatus
   featured: boolean
+  /** Posición en el feed de portada (menor = más importante); ausente = sin ordenar */
+  feedOrder?: number
+  /** Firma del administrador que publicó el artículo */
+  publisher?: ArticlePublisher
   createdAt: Timestamp | Date | string | null
   updatedAt: Timestamp | Date | string | null
   publishedAt: Timestamp | Date | string | null
   readingTime: number
   seoTitle?: string
   seoDescription?: string
+}
+
+export interface ArticlePublisher {
+  uid?: string
+  name: string
+  role?: string
+  photoUrl?: string
+  signature?: string
+}
+
+/** Perfil del administrador (nombre, cargo, foto y firma de sus publicaciones) */
+export interface AdminProfile {
+  displayName: string
+  role: string
+  photoUrl: string
+  signature: string
+  email?: string
 }
 
 export interface CarouselPanel {

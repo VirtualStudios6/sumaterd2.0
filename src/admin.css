@@ -342,6 +342,57 @@
 .admin-article-list li:hover {
   background: #fcfcfd;
 }
+.admin-article-list.sortable li {
+  grid-template-columns: 44px 72px minmax(0, 1fr) auto;
+}
+.admin-article-list li.dragging {
+  position: relative;
+  z-index: 1;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.12);
+}
+.drag-handle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  color: #94a3b8;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.drag-handle:hover,
+.drag-handle:focus-visible {
+  background: var(--soft);
+  color: var(--ink);
+}
+.dragging .drag-handle {
+  cursor: grabbing;
+}
+.drag-handle svg {
+  width: 18px;
+  height: 18px;
+}
+.feed-position {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.feed-order-hint {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.feed-order-hint svg {
+  width: 16px;
+  height: 16px;
+}
 .admin-article-thumb {
   width: 72px;
   height: 52px;
@@ -902,6 +953,12 @@ kbd {
     grid-template-columns: 56px minmax(0, 1fr);
     gap: 12px;
   }
+  .admin-article-list.sortable li {
+    grid-template-columns: 36px 56px minmax(0, 1fr);
+  }
+  .admin-article-list.sortable .drag-handle {
+    grid-row: span 2;
+  }
   .admin-article-thumb {
     width: 56px;
     height: 44px;
@@ -910,6 +967,9 @@ kbd {
     grid-column: 2;
     justify-content: flex-start;
     margin-left: -8px;
+  }
+  .admin-article-list.sortable .table-actions {
+    grid-column: 3;
   }
   .admin-article-title {
     white-space: normal;
@@ -1088,4 +1148,95 @@ kbd {
   font-weight: 650;
   letter-spacing: 0.02em;
   white-space: nowrap;
+}
+
+/* Perfil del administrador en la barra lateral ----------------------------- */
+.admin-sidebar {
+  overflow-y: auto;
+}
+a.admin-user {
+  position: relative;
+  border-radius: 9px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+a.admin-user:hover,
+a.admin-user.active {
+  background: var(--soft);
+}
+.admin-user > span img {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  object-fit: cover;
+}
+.admin-user > span {
+  overflow: hidden;
+}
+.admin-user div {
+  flex: 1;
+}
+.admin-user .admin-user-edit {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+.profile-signature-preview {
+  margin-top: 8px;
+  padding: 16px 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+}
+.profile-signature-preview .side-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.profile-signature-preview .side-hint svg {
+  width: 14px;
+  height: 14px;
+}
+.profile-signature-preview .article-signature {
+  margin-top: 8px;
+  border-top: 0;
+}
+
+/* Laptop: barra lateral y editor más compactos ----------------------------- */
+@media (min-width: 761px) and (max-width: 1440px) {
+  .admin-content {
+    padding: 0 32px 64px;
+  }
+  .admin-title {
+    margin: 28px 0 22px;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1280px) {
+  .admin-sidebar {
+    width: 220px;
+  }
+  .admin-content {
+    margin-left: 220px;
+  }
+  .editor {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 20px;
+  }
+}
+@media (min-width: 761px) and (max-height: 800px) {
+  .admin-sidebar .brand {
+    margin-bottom: 18px;
+  }
+  .admin-sidebar nav a,
+  .admin-sidebar-foot a,
+  .admin-sidebar-foot button {
+    padding-block: 7px;
+  }
+  .editor-side {
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+  }
 }

@@ -1,6 +1,8 @@
+import { Download, ShieldCheck, Smartphone } from 'lucide-react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useSiteSettings } from '../app/SiteSettingsProvider'
+import { ANDROID_APK } from '../lib/constants'
 export function AboutPage() {
   const { aboutText } = useSiteSettings()
   return (
@@ -36,6 +38,52 @@ export function ContactPage() {
       ) : (
         <p>El equipo administrador debe configurar el correo oficial desde el panel.</p>
       )}
+    </Info>
+  )
+}
+
+export function AppDownloadPage() {
+  return (
+    <Info title="Descarga la app">
+      <p>
+        Lleva SumateRD en tu teléfono: abre los artículos, el foro y Proyecto Cambio con un toque, a
+        pantalla completa y siempre con el contenido más reciente.
+      </p>
+      <div className="app-download-card">
+        <span className="app-download-icon" aria-hidden="true">
+          <img src="/icons/icon-192.png" alt="" width="72" height="72" />
+        </span>
+        <div>
+          <strong>SumateRD para Android</strong>
+          <small>
+            Versión {ANDROID_APK.version} · {ANDROID_APK.size} · {ANDROID_APK.minAndroid}
+          </small>
+        </div>
+        <a className="button" href={ANDROID_APK.url} download="SumateRD.apk">
+          <Download aria-hidden="true" /> Descargar APK
+        </a>
+      </div>
+      <ol className="app-download-steps">
+        <li>
+          <Smartphone aria-hidden="true" />
+          <span>Toca “Descargar APK” desde tu teléfono Android.</span>
+        </li>
+        <li>
+          <ShieldCheck aria-hidden="true" />
+          <span>
+            Abre el archivo descargado. Si Android lo pide, permite instalar apps de esta fuente (tu
+            navegador o gestor de archivos).
+          </span>
+        </li>
+        <li>
+          <Download aria-hidden="true" />
+          <span>Pulsa “Instalar” y abre SumateRD desde tu pantalla de inicio.</span>
+        </li>
+      </ol>
+      <p className="info-updated">
+        La app se actualiza sola con el contenido del sitio: no necesitas descargarla de nuevo para
+        ver las últimas publicaciones.
+      </p>
     </Info>
   )
 }

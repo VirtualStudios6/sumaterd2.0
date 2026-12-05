@@ -1,11 +1,12 @@
-import { Check, Clock, Facebook, Link2, Share2 } from 'lucide-react'
+import { Check, Clock, Facebook, Link2, Share2, UserRound } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import { Link } from 'react-router-dom'
 import rehypeSanitize from 'rehype-sanitize'
 import remarkGfm from 'remark-gfm'
+import { useSiteSettings } from '../app/SiteSettingsProvider'
 import { CATEGORIES } from '../lib/constants'
-import type { Article } from '../types'
+import type { Article, ArticlePublisher } from '../types'
 import { formatDate } from '../utils/date'
 
 export function categoryName(slug: string) {
@@ -18,6 +19,54 @@ export function CategoryBadge({ category }: { category: string }) {
     </Link>
   )
 }
+/** Encabezado de marca que aparece automáticamente en todos los artículos. */
+export function ArticleMasthead({ article }: { article: Article }) {
+  const { siteName, tagline } = useSiteSettings()
+  return (
+    <div className="article-masthead">
+      <Link to="/" className="article-masthead-brand" aria-label={`${siteName}, inicio`}>
+        <img src={`${import.meta.env.BASE_URL}brand/logo.png`} alt="" width="96" height="44" />
+        <span>
+          <strong>{siteName}</strong>
+          <small>{tagline}</small>
+        </span>
+      </Link>
+      <span className="article-masthead-section">{categoryName(article.category)}</span>
+    </div>
+  )
+}
+
+/** Firma de quien publica, al final del artículo. */
+export function ArticleSignature({ publisher }: { publisher: ArticlePublisher }) {
+  const { siteName } = useSiteSettings()
+  return (
+    <aside className="article-signature" aria-label="Firma de la publicación">
+      <span className="signature-photo">
+        {publisher.photoUrl ? (
+          <img src={publisher.photoUrl} alt="" width="56" height="56" loading="lazy" />
+        ) : (
+          <UserRound aria-hidden="true" />
+        )}
+      </span>
+      <div>
+        <span className="signature-label">Publicado por</span>
+        <strong className="signature-name">{publisher.name}</strong>
+        <small className="signature-role">
+          {publisher.role ? `${publisher.role} · ${siteName}` : siteName}
+        </small>
+        {publisher.signature && <p className="signature-text">{publisher.signature}</p>}
+      </div>
+    </aside>
+  )
+}
+
+/** Firma del artículo: el perfil del admin que publicó o, si no existe, el autor. */
+export function publisherOf(article: Article): ArticlePublisher {
+  return article.publisher?.name
+    ? article.publisher
+    : { name: article.authorName || 'Redacción SumateRD' }
+}
+
 export function ArticleMeta({ article, compact = false }: { article: Article; compact?: boolean }) {
   return (
     <div className="meta">

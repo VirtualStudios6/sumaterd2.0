@@ -2,6 +2,7 @@ import { httpsCallable } from 'firebase/functions'
 import { functions } from '../firebase/client'
 import type {
   AdminForumPost,
+  AdminProfile,
   AdminUserRecord,
   CarouselPanel,
   ChangeInterestRecord,
@@ -9,6 +10,22 @@ import type {
   ForumReply,
   SiteSettings,
 } from '../types'
+
+export async function getAdminProfile() {
+  const call = httpsCallable<{ action: 'get' }, { profile: AdminProfile }>(
+    functions,
+    'adminProfile',
+  )
+  return (await call({ action: 'get' })).data.profile
+}
+
+export async function saveAdminProfile(profile: AdminProfile) {
+  const call = httpsCallable<{ action: 'save'; profile: AdminProfile }, { profile: AdminProfile }>(
+    functions,
+    'adminProfile',
+  )
+  return (await call({ action: 'save', profile })).data.profile
+}
 
 export async function adminCarousel(
   action: 'list' | 'save' | 'delete' | 'reorder',

@@ -1,4 +1,5 @@
 import {
+  Download,
   Facebook,
   Home,
   Instagram,
@@ -48,6 +49,12 @@ const SOCIAL_LINKS = [
   },
 ]
 
+// Dentro de la app instalada (TWA o PWA) no tiene sentido ofrecer la descarga.
+const isInstalledApp = () =>
+  typeof window !== 'undefined' &&
+  (window.matchMedia?.('(display-mode: standalone)').matches ||
+    document.referrer.startsWith('android-app://'))
+
 // Ya están en la barra inferior de la app; no se repiten en el menú lateral.
 const DRAWER_HIDDEN = ['opinion', 'cambio']
 
@@ -90,6 +97,9 @@ export function Header() {
           ))}
         </nav>
         <div className="header-actions">
+          <Link className="text-button desktop-only header-app-link" to="/app">
+            <Download aria-hidden="true" /> App
+          </Link>
           <Link className="icon-button desktop-only" to="/buscar" aria-label="Buscar">
             <Search />
           </Link>
@@ -195,6 +205,7 @@ export function Header() {
               <Link to="/sobre-nosotros">Sobre nosotros</Link>
               <Link to="/privacidad">Privacidad</Link>
               <Link to="/contacto">Contacto</Link>
+              {!isInstalledApp() && <Link to="/app">Descargar la app</Link>}
             </nav>
           </div>
         </div>

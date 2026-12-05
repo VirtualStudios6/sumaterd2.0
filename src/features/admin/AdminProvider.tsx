@@ -10,11 +10,15 @@ import {
 import { doc, getDoc } from 'firebase/firestore'
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { auth, db } from '../../firebase/client'
+import { getAdminProfile } from '../../services/admin'
+import type { AdminProfile } from '../../types'
 
 interface AdminState {
   authenticated: boolean
   loading: boolean
   user: User | null
+  profile: AdminProfile | null
+  setProfile: (profile: AdminProfile) => void
   login: (email: string, password: string) => Promise<void>
   loginWithGoogle: () => Promise<boolean>
   logout: () => Promise<void>
@@ -34,6 +38,20 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const [authenticated, setAuthenticated] = useState(false)
   const [loading, setLoading] = useState(true)
   const [user, setUser] = useState<User | null>(null)
+  const [profile, setProfile] = useState<AdminProfile | null>(null)
+  useEffect(() => {
+    if (!authenticated) {
+      setProfile(null)
+      return
+    }
+    let active = true
+    getAdminProfile()
+      .then((next) => active && setProfile(next))
+      .catch(() => undefined)
+    return () => {
+      active = false
+    }
+  }, [authenticated, user?.uid])
   useEffect(
     () =>
       onIdTokenChanged(auth, async (nextUser) => {
@@ -61,6 +79,8 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       authenticated,
       loading,
       user,
+      profile,
+      setProfile,
       async login(email, password) {
         setLoading(true)
         try {
@@ -107,7 +127,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         setAuthenticated(false)
       },
     }),
-    [authenticated, loading, user],
+    [authenticated, loading, user, profile],
   )
   return <AdminContext.Provider value={value}>{children}</AdminContext.Provider>
 }

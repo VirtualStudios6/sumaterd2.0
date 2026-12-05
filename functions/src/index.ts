@@ -225,6 +225,19 @@ export const adminArticles = onCall({ cors: true }, async (request) => {
     await bucket.deleteFiles({ prefix: `articles/${id}/` }).catch(() => undefined)
     return { deleted: true }
   }
+  if (action === 'reorder') {
+    const ids: string[] = Array.isArray(request.data?.ids)
+      ? request.data.ids
+          .slice(0, 200)
+          .map((x: unknown) => cleanText(x, 100))
+          .filter(Boolean)
+      : []
+    if (!ids.length) throw new HttpsError('invalid-argument', 'Lista vacía.')
+    const batch = db.batch()
+    ids.forEach((id, index) => batch.update(db.doc(`articles/${id}`), { feedOrder: index }))
+    await batch.commit()
+    return { reordered: true }
+  }
   if (action !== 'save') throw new HttpsError('invalid-argument', 'Acción inválida.')
   const input = request.data?.article || {}
   const id = cleanText(input.id, 100) || db.collection('articles').doc().id
@@ -249,6 +262,20 @@ export const adminArticles = onCall({ cors: true }, async (request) => {
       'failed-precondition',
       'Completa resumen, contenido y categoría antes de publicar.',
     )
+  // Al publicar por primera vez, el artículo entra arriba del feed ordenado.
+  const topOfFeed =
+    status === 'published'
+      ? await db
+          .collection('articles')
+          .where('status', '==', 'published')
+          .orderBy('feedOrder', 'asc')
+          .limit(1)
+          .get()
+      : null
+  // Firma de quien publica: se toma del perfil del administrador que realiza la acción.
+  const publisher = await publisherFromRequest(request)
+  const nextFeedOrder =
+    topOfFeed && !topOfFeed.empty ? Number(topOfFeed.docs[0].get('feedOrder')) - 1 : 0
   const resultSlug = await db.runTransaction(async (tx) => {
     let candidate = desiredSlug
     let suffix = 2
@@ -291,11 +318,97 @@ export const adminArticles = onCall({ cors: true }, async (request) => {
       ...(status === 'published' && current.get('status') !== 'published'
         ? { publishedAt: now }
         : {}),
+      ...(status === 'published' &&
+      (current.get('status') !== 'published' || !current.get('publisher'))
+        ? { publisher }
+        : {}),
+      ...(status === 'published' && typeof current.get('feedOrder') !== 'number'
+        ? { feedOrder: nextFeedOrder }
+        : {}),
     }
     tx.set(ref, data, { merge: true })
     return candidate
   })
   return { id, slug: resultSlug }
+})
+
+type AdminProfileData = {
+  displayName: string
+  role: string
+  photoUrl: string
+  signature: string
+}
+
+async function readAdminProfile(uid: string, token?: Record<string, unknown>) {
+  const snap = uid ? await db.doc(`adminProfiles/${uid}`).get() : null
+  const data = snap?.exists ? snap.data()! : {}
+  const email = String(token?.email || '')
+  return {
+    displayName:
+      String(data.displayName || '') ||
+      String(token?.name || '') ||
+      (email ? email.split('@')[0] : '') ||
+      'Redacción SumateRD',
+    role: String(data.role || ''),
+    photoUrl: String(data.photoUrl || '') || String(token?.picture || ''),
+    signature: String(data.signature || ''),
+  } satisfies AdminProfileData
+}
+
+async function publisherFromRequest(request: { auth?: { uid: string; token: object } }) {
+  const uid = request.auth?.uid || ''
+  const profile = await readAdminProfile(uid, request.auth?.token as Record<string, unknown>)
+  return { uid, name: profile.displayName, ...profile }
+}
+
+export const adminProfile = onCall({ cors: true }, async (request) => {
+  await assertAdmin(request)
+  const uid = request.auth?.uid
+  if (!uid) throw new HttpsError('unauthenticated', 'Inicia sesión.')
+  const action = request.data?.action
+  if (action === 'get') {
+    return {
+      profile: {
+        ...(await readAdminProfile(uid, request.auth?.token as Record<string, unknown>)),
+        email: String(request.auth?.token.email || ''),
+      },
+    }
+  }
+  if (action !== 'save') throw new HttpsError('invalid-argument', 'Acción inválida.')
+  const input = request.data?.profile || {}
+  const displayName = cleanText(input.displayName, 80)
+  const photoUrl = cleanText(input.photoUrl, 2000)
+  if (displayName.length < 2) throw new HttpsError('invalid-argument', 'Escribe tu nombre.')
+  if (photoUrl && !/^https:\/\//i.test(photoUrl))
+    throw new HttpsError('invalid-argument', 'Foto inválida.')
+  const profile: AdminProfileData = {
+    displayName,
+    role: cleanText(input.role, 80),
+    photoUrl,
+    signature: cleanText(input.signature, 280),
+  }
+  await db
+    .doc(`adminProfiles/${uid}`)
+    .set({ ...profile, updatedAt: FieldValue.serverTimestamp() }, { merge: true })
+  await adminAuth
+    .updateUser(uid, { displayName, photoURL: photoUrl || null })
+    .catch((error) => logger.warn('No se pudo actualizar el perfil de Auth', error))
+  // Las firmas de artículos ya publicados por esta persona se mantienen al día.
+  const published = await db.collection('articles').where('publisher.uid', '==', uid).get()
+  for (let i = 0; i < published.docs.length; i += 400) {
+    const batch = db.batch()
+    published.docs.slice(i, i + 400).forEach((doc) =>
+      batch.update(doc.ref, {
+        'publisher.name': profile.displayName,
+        'publisher.displayName': profile.displayName,
+        'publisher.role': profile.role,
+        'publisher.photoUrl': profile.photoUrl,
+        'publisher.signature': profile.signature,
+      }),
+    )
+    await batch.commit()
+  }
+  return { profile: { ...profile, email: String(request.auth?.token.email || '') } }
 })
 
 function imageArea(value: unknown) {

@@ -58,6 +58,7 @@ export default defineConfig(({ mode }) => {
             new RegExp(`^${routePrefix}/admin`),
             new RegExp(`^${routePrefix}/perfil`),
             /^\/\.well-known\//,
+            /^\/descargas\//,
           ],
           runtimeCaching: [
             {

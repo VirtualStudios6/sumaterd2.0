@@ -70,6 +70,7 @@ export function Footer() {
           <Link to="/sobre-nosotros">Sobre nosotros</Link>
           <Link to="/privacidad">Privacidad</Link>
           <Link to="/contacto">Contacto</Link>
+          <Link to="/app">Descargar la app</Link>
         </nav>
       </div>
       <div className="container footer-bottom">

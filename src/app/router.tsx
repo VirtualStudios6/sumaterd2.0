@@ -87,6 +87,12 @@ const SettingsPage = lazyPage(() =>
 const ForumAdminPage = lazyPage(() =>
   import('../pages/admin/ForumAdminPage').then((m) => ({ default: m.ForumAdminPage })),
 )
+const AppDownloadPage = lazyPage(() =>
+  import('../pages/StaticPages').then((m) => ({ default: m.AppDownloadPage })),
+)
+const AdminProfilePage = lazyPage(() =>
+  import('../pages/admin/AdminProfilePage').then((m) => ({ default: m.AdminProfilePage })),
+)
 const UsersAdminPage = lazyPage(() =>
   import('../pages/admin/UsersAdminPage').then((m) => ({ default: m.UsersAdminPage })),
 )
@@ -106,7 +112,7 @@ const routes = [
     children: [
       { index: true, element: wait(<HomePage />) },
       { path: 'categoria/opinion', element: wait(<ForumPage />) },
-      { path: 'categoria/politica', element: <Navigate to="/" replace /> },
+      { path: 'categoria/politica', element: <Navigate to="/categoria/sociedad" replace /> },
       { path: 'categoria/actualidad', element: <Navigate to="/" replace /> },
       { path: 'categoria/cambio', element: wait(<ChangePage />) },
       { path: 'categoria/economia', element: <Navigate to="/categoria/cambio" replace /> },
@@ -121,6 +127,7 @@ const routes = [
       { path: 'sobre-nosotros', element: wait(<AboutPage />) },
       { path: 'privacidad', element: wait(<PrivacyPage />) },
       { path: 'contacto', element: wait(<ContactPage />) },
+      { path: 'app', element: wait(<AppDownloadPage />) },
       { path: '*', element: wait(<NotFoundPage />) },
     ],
   },
@@ -142,6 +149,7 @@ const routes = [
       { path: 'users', element: wait(<UsersAdminPage />) },
       { path: 'change', element: wait(<ChangeInterestsAdminPage />) },
       { path: 'settings', element: wait(<SettingsPage />) },
+      { path: 'profile', element: wait(<AdminProfilePage />) },
     ],
   },
 ] satisfies Parameters<typeof createBrowserRouter>[0]

@@ -3,9 +3,12 @@ import { Helmet } from 'react-helmet-async'
 import { useParams } from 'react-router-dom'
 import {
   ArticleCard,
+  ArticleMasthead,
   ArticleMeta,
+  ArticleSignature,
   CategoryBadge,
   MarkdownContent,
+  publisherOf,
   ReadingProgress,
   ShareButtons,
 } from '../components/ArticleParts'
@@ -105,6 +108,9 @@ export function ArticlePage() {
         <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
       </Helmet>
+      <div className="container narrow">
+        <ArticleMasthead article={article} />
+      </div>
       <header className="article-header container narrow">
         <CategoryBadge category={article.category} />
         <h1>{article.title}</h1>
@@ -131,6 +137,7 @@ export function ArticlePage() {
             ))}
           </div>
         )}
+        <ArticleSignature publisher={publisherOf(article)} />
         <ShareButtons title={article.title} url={url} />
         {author && <AuthorBox author={author} />}
       </div>
