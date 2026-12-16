@@ -36,6 +36,12 @@ export function isInstalledApp(): boolean {
 export function applyAppMode() {
   if (!isInstalledApp()) return
   document.documentElement.classList.add('is-app')
+  // Ya quedó recordado en la sesión: se quita ?source= para que un enlace copiado no active el modo app.
+  const url = new URL(window.location.href)
+  if (url.searchParams.has('source')) {
+    url.searchParams.delete('source')
+    window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
+  }
   // Como app nativa: sin zoom con los dedos ni con doble toque (solo en la app, no en la web).
   document
     .querySelector('meta[name="viewport"]')

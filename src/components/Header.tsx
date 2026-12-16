@@ -1,4 +1,5 @@
 import {
+  Accessibility,
   Download,
   Facebook,
   Home,
@@ -13,11 +14,13 @@ import {
   Youtube,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '../app/AuthProvider'
 import { isInstalledApp } from '../lib/appMode'
 import { CATEGORIES } from '../lib/constants'
 import { logoutUser } from '../services/auth'
+import { OPEN_ACCESSIBILITY_EVENT } from './AccessibilityMenu'
 import { TelegramIcon, WhatsAppIcon } from './ArticleParts'
 import { Brand } from './Brand'
 import { ThemeSwitchRow, ThemeToggle } from './ThemeToggle'
@@ -70,6 +73,8 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
   useEffect(() => {
+    // Con el menú abierto se ocultan la barra inferior y el botón flotante.
+    document.documentElement.classList.toggle('menu-open', open)
     if (!open) return
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false)
@@ -151,83 +156,99 @@ export function Header() {
           </a>
         ))}
       </div>
-      {open && (
-        <div className="mobile-menu-layer" onClick={() => setOpen(false)}>
-          <div
-            className="mobile-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menú"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="drawer-head">
-              <Brand to="/noticias" />
-              <button
-                className="icon-button"
-                onClick={() => setOpen(false)}
-                aria-label="Cerrar menú"
-              >
-                <X />
-              </button>
-            </div>
-            <nav>
-              <NavLink to="/noticias" end>
-                Inicio
-              </NavLink>
-              {CATEGORIES.filter((c) => !DRAWER_HIDDEN.includes(c.slug)).map((c) => (
-                <NavLink key={c.slug} to={`/categoria/${c.slug}`}>
-                  {c.name}
-                </NavLink>
-              ))}
-            </nav>
-            <div className="drawer-account">
-              {user ? (
-                <>
-                  <Link className="button secondary full" to="/perfil">
-                    <UserRound /> Mi perfil
-                  </Link>
-                  <button className="button ghost full" onClick={() => void logoutUser()}>
-                    <LogOut /> Cerrar sesión
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link className="button full" to="/registro">
-                    Crear cuenta
-                  </Link>
-                  <Link className="button secondary full" to="/login">
-                    Iniciar sesión
-                  </Link>
-                </>
-              )}
-            </div>
-            <ThemeSwitchRow className="drawer-theme" />
-            <div className="drawer-social" aria-label="Redes sociales">
-              <span>Síguenos</span>
-              <div>
-                {SOCIAL_LINKS.filter(({ href }) => href).map(({ label, href, className, icon }) => (
-                  <a
-                    key={label}
-                    className={`social-strip-icon ${className}`}
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${label} de SumateRD (se abre en una pestaña nueva)`}
-                  >
-                    {icon}
-                  </a>
-                ))}
+      {open &&
+        createPortal(
+          <div className="mobile-menu-layer" onClick={() => setOpen(false)}>
+            <div
+              className="mobile-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menú"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="drawer-head">
+                <Brand to="/noticias" />
+                <button
+                  className="icon-button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Cerrar menú"
+                >
+                  <X />
+                </button>
               </div>
+              <nav>
+                <NavLink to="/noticias" end>
+                  Inicio
+                </NavLink>
+                {CATEGORIES.filter((c) => !DRAWER_HIDDEN.includes(c.slug)).map((c) => (
+                  <NavLink key={c.slug} to={`/categoria/${c.slug}`}>
+                    {c.name}
+                  </NavLink>
+                ))}
+              </nav>
+              <div className="drawer-account">
+                {user ? (
+                  <>
+                    <Link className="button secondary full" to="/perfil">
+                      <UserRound /> Mi perfil
+                    </Link>
+                    <button className="button ghost full" onClick={() => void logoutUser()}>
+                      <LogOut /> Cerrar sesión
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <Link className="button full" to="/registro">
+                      Crear cuenta
+                    </Link>
+                    <Link className="button secondary full" to="/login">
+                      Iniciar sesión
+                    </Link>
+                  </>
+                )}
+              </div>
+              <ThemeSwitchRow className="drawer-theme" />
+              {isInstalledApp() && (
+                <button
+                  type="button"
+                  className="drawer-row"
+                  onClick={() => {
+                    setOpen(false)
+                    window.dispatchEvent(new Event(OPEN_ACCESSIBILITY_EVENT))
+                  }}
+                >
+                  <Accessibility aria-hidden="true" /> Accesibilidad
+                </button>
+              )}
+              <div className="drawer-social" aria-label="Redes sociales">
+                <span>Síguenos</span>
+                <div>
+                  {SOCIAL_LINKS.filter(({ href }) => href).map(
+                    ({ label, href, className, icon }) => (
+                      <a
+                        key={label}
+                        className={`social-strip-icon ${className}`}
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${label} de SumateRD (se abre en una pestaña nueva)`}
+                      >
+                        {icon}
+                      </a>
+                    ),
+                  )}
+                </div>
+              </div>
+              <nav className="drawer-legal" aria-label="Información">
+                <Link to="/sobre-nosotros">Sobre nosotros</Link>
+                <Link to="/privacidad">Privacidad</Link>
+                <Link to="/contacto">Contacto</Link>
+                {!isInstalledApp() && <Link to="/app">Descargar la app</Link>}
+              </nav>
             </div>
-            <nav className="drawer-legal" aria-label="Información">
-              <Link to="/sobre-nosotros">Sobre nosotros</Link>
-              <Link to="/privacidad">Privacidad</Link>
-              <Link to="/contacto">Contacto</Link>
-              {!isInstalledApp() && <Link to="/app">Descargar la app</Link>}
-            </nav>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </header>
   )
 }
@@ -241,8 +262,19 @@ export function MobileTabBar() {
     { to: '/buscar', label: 'Buscar', icon: Search },
     { to: user ? '/perfil' : '/login', label: user ? 'Perfil' : 'Entrar', icon: UserRound },
   ]
+  const pathname = useLocation().pathname.replace(/(.)\/$/, '$1')
+  const activeIndex = tabs.findIndex(({ to, end }) =>
+    end ? pathname === to : pathname === to || pathname.startsWith(`${to}/`),
+  )
   return (
     <nav className="tab-bar" aria-label="Navegación de la app">
+      {activeIndex >= 0 && (
+        <span
+          className="tab-bar-indicator"
+          aria-hidden="true"
+          style={{ transform: `translateX(${activeIndex * 100}%)` }}
+        />
+      )}
       {tabs.map(({ to, label, icon: Icon, end }) => (
         <NavLink key={label} to={to} end={end}>
           <Icon aria-hidden="true" />

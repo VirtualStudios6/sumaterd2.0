@@ -4,6 +4,7 @@ import { RouterProvider } from 'react-router-dom'
 import { AuthProvider } from './app/AuthProvider'
 import { SiteSettingsProvider } from './app/SiteSettingsProvider'
 import { router } from './app/router'
+import { AppLaunch } from './components/AppLaunch'
 import { AdminProvider } from './features/admin/AdminProvider'
 import { applyManifestForPath } from './lib/pwaManifest'
 
@@ -18,6 +19,7 @@ export function AppRoot() {
         <SiteSettingsProvider>
           <AdminProvider>
             <RouterProvider router={router} />
+            <AppLaunch />
           </AdminProvider>
         </SiteSettingsProvider>
       </AuthProvider>

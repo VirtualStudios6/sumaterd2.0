@@ -8,6 +8,7 @@ import { applyAppMode } from './lib/appMode'
 import { applyTheme, watchSystemTheme } from './lib/theme'
 import './app.css'
 import './dark.css'
+import './native.css'
 
 applyAppMode()
 applyTheme()

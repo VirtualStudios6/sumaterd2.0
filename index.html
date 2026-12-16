@@ -40,9 +40,49 @@
           .setAttribute('content', 'SumateRD Admin')
       }
     </script>
+    <script>
+      // App instalada: fondo de marca desde el primer instante (sigue al arranque nativo).
+      try {
+        var q = new URLSearchParams(location.search).get('source')
+        var app =
+          sessionStorage.getItem('sumaterd:is-app') === '1' ||
+          q === 'twa' ||
+          q === 'pwa' ||
+          document.referrer.indexOf('android-app://') === 0 ||
+          matchMedia('(display-mode: standalone)').matches ||
+          navigator.standalone === true
+        var admin = location.pathname.indexOf('/admin') === 0
+        if (app && !admin && sessionStorage.getItem('sumaterd:launched') !== '1') {
+          document.documentElement.classList.add('is-booting')
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#050b18')
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      #boot-splash {
+        display: none;
+      }
+      html.is-booting #boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: #050b18;
+      }
+      html.is-booting #boot-splash img {
+        width: 132px;
+        height: auto;
+        /* misma posición que el logo de la pantalla de arranque (encima de la barra de carga) */
+        transform: translateY(-15.5px);
+      }
+    </style>
     <title>SumateRD — República Dominicana en conversación</title>
   </head>
   <body>
+    <div id="boot-splash" aria-hidden="true">
+      <img src="/brand/logo.png" alt="" width="132" height="126" />
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

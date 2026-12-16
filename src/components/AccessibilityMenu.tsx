@@ -37,6 +37,9 @@ function loadPreferences(): AccessibilityPreferences {
   }
 }
 
+/** Evento para abrir el panel de accesibilidad desde otro sitio (el menú de la app). */
+export const OPEN_ACCESSIBILITY_EVENT = 'sumaterd:open-accessibility'
+
 export function AccessibilityMenu() {
   const [open, setOpen] = useState(false)
   const [preferences, setPreferences] = useState<AccessibilityPreferences>(loadPreferences)
@@ -52,6 +55,13 @@ export function AccessibilityMenu() {
     root.dataset.a11yReadable = String(preferences.readableFont)
     localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences))
   }, [preferences])
+
+  // En la app el botón flotante se oculta: el menú lateral abre este panel con un evento.
+  useEffect(() => {
+    const openFromMenu = () => setOpen(true)
+    window.addEventListener(OPEN_ACCESSIBILITY_EVENT, openFromMenu)
+    return () => window.removeEventListener(OPEN_ACCESSIBILITY_EVENT, openFromMenu)
+  }, [])
 
   useEffect(() => {
     if (!open) return

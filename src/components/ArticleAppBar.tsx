@@ -1,5 +1,6 @@
 import { ArrowLeft, Share2, Sparkles, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 
 /** Botón "Resumir con IA". La función aún no está disponible: abre un aviso de próximamente. */
@@ -23,31 +24,33 @@ export function AiSummaryButton({ compact = false }: { compact?: boolean }) {
         <Sparkles aria-hidden="true" />
         {!compact && <span>Resumir con IA</span>}
       </button>
-      {open && (
-        <div className="sheet-layer" onClick={() => setOpen(false)}>
-          <div
-            className="sheet"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="ai-sheet-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <span className="sheet-handle" aria-hidden="true" />
-            <button className="sheet-close" onClick={() => setOpen(false)} aria-label="Cerrar">
-              <X aria-hidden="true" />
-            </button>
-            <span className="sheet-icon" aria-hidden="true">
-              <Sparkles />
-            </span>
-            <h2 id="ai-sheet-title">Resumen con IA</h2>
-            <p>
-              Muy pronto podrás obtener un resumen de cada artículo en segundos, con los puntos
-              clave para leer en movimiento.
-            </p>
-            <span className="sheet-badge">Próximamente</span>
-          </div>
-        </div>
-      )}
+      {open &&
+        createPortal(
+          <div className="sheet-layer" onClick={() => setOpen(false)}>
+            <div
+              className="sheet"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="ai-sheet-title"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <span className="sheet-handle" aria-hidden="true" />
+              <button className="sheet-close" onClick={() => setOpen(false)} aria-label="Cerrar">
+                <X aria-hidden="true" />
+              </button>
+              <span className="sheet-icon" aria-hidden="true">
+                <Sparkles />
+              </span>
+              <h2 id="ai-sheet-title">Resumen con IA</h2>
+              <p>
+                Muy pronto podrás obtener un resumen de cada artículo en segundos, con los puntos
+                clave para leer en movimiento.
+              </p>
+              <span className="sheet-badge">Próximamente</span>
+            </div>
+          </div>,
+          document.body,
+        )}
     </>
   )
 }

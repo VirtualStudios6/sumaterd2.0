@@ -1,0 +1,489 @@
+/* ========================================================================= */
+/* Experiencia de app nativa: arranque, bienvenida y barra inferior           */
+/* ========================================================================= */
+
+/* Arranque ---------------------------------------------------------------- */
+.app-launch {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+  background: #050b18;
+  color: white;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.app-launch.is-exit {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.app-launch-aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.app-launch-aurora .orb {
+  position: absolute;
+  width: 120vmax;
+  height: 120vmax;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0;
+  animation: launch-orb-in 1.4s ease forwards;
+}
+.app-launch-aurora .orb.blue {
+  top: -70vmax;
+  left: -60vmax;
+  background: radial-gradient(circle, rgb(37 99 235 / 55%), transparent 60%);
+}
+.app-launch-aurora .orb.red {
+  right: -65vmax;
+  bottom: -75vmax;
+  background: radial-gradient(circle, rgb(220 38 38 / 45%), transparent 60%);
+  animation-delay: 0.15s;
+}
+@keyframes launch-orb-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.app-launch-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  transition: transform 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.app-launch.is-welcome .app-launch-center {
+  transform: translateY(-16vh) scale(0.9);
+}
+
+.app-launch-logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 132px;
+}
+.app-launch-logo img {
+  position: relative;
+  width: 132px;
+  height: auto;
+  filter: drop-shadow(0 10px 30px rgb(0 0 0 / 50%));
+  animation: launch-logo-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes launch-logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.55) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.app-launch-ring {
+  position: absolute;
+  inset: -6px;
+  border: 2px solid rgb(255 255 255 / 35%);
+  border-radius: 50%;
+  opacity: 0;
+  animation: launch-ring 1.8s ease-out 0.5s infinite;
+}
+.app-launch-ring.delay {
+  animation-delay: 1.1s;
+}
+@keyframes launch-ring {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+.app-launch.is-welcome .app-launch-ring {
+  display: none;
+}
+
+.app-launch-loader {
+  width: 120px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 12%);
+  animation: launch-fade-in 0.4s ease 0.5s both;
+}
+.app-launch-loader span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #60a5fa, #f87171);
+  animation: launch-loader 1.1s ease-in-out infinite;
+}
+@keyframes launch-loader {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+.app-launch.is-welcome .app-launch-loader {
+  visibility: hidden;
+}
+.app-launch-again {
+  margin: 0;
+  color: #c7d2e4;
+  font-size: 15px;
+  font-weight: 650;
+  animation: launch-fade-in 0.5s ease 0.45s both;
+}
+@keyframes launch-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Bienvenida -------------------------------------------------------------- */
+.app-launch-welcome {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 28px calc(28px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+.app-launch-welcome > * {
+  animation: launch-fade-in 0.6s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.app-launch-welcome > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.app-launch-welcome > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+.app-launch-welcome > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+.app-launch-welcome > :nth-child(5) {
+  animation-delay: 0.32s;
+}
+.app-launch-eyebrow {
+  margin: 0;
+  color: #93c5fd;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.app-launch-welcome h1 {
+  margin: 6px 0 0;
+  color: white;
+  font: 850 clamp(38px, 11vw, 52px) / 1.02 var(--font-display, inherit);
+  letter-spacing: -0.04em;
+}
+.app-launch-welcome h1 span {
+  background: linear-gradient(90deg, #93c5fd, #fca5a5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.app-launch-lead {
+  max-width: 340px;
+  margin: 14px auto 0;
+  color: #b6c2d6;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.app-launch-features {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.app-launch-features li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 6%);
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 650;
+}
+.app-launch-features svg {
+  width: 15px;
+  height: 15px;
+}
+.app-launch-enter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+  min-height: 56px;
+  margin: 28px auto 0;
+  border: 0;
+  border-radius: 18px;
+  background: white;
+  color: #050b18;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 40px rgb(37 99 235 / 35%);
+  transition: transform 0.15s ease;
+}
+.app-launch-enter:focus:not(:focus-visible) {
+  outline: none;
+}
+.app-launch-enter:active {
+  transform: scale(0.97);
+}
+.app-launch-enter svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-launch,
+  .app-launch *,
+  .app-launch-center {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Barra inferior flotante (estilo iOS) ------------------------------------- */
+@media (max-width: 760px) {
+  :root {
+    --tabbar-gap: 10px;
+  }
+  .tab-bar {
+    inset: auto 12px calc(var(--tabbar-gap) + env(safe-area-inset-bottom)) 12px;
+    height: var(--tabbar-h);
+    padding: 6px;
+    border: 1px solid rgb(15 23 42 / 8%);
+    border-radius: 26px;
+    background: rgb(255 255 255 / 72%);
+    backdrop-filter: saturate(180%) blur(22px);
+    -webkit-backdrop-filter: saturate(180%) blur(22px);
+    box-shadow:
+      0 10px 30px rgb(15 23 42 / 14%),
+      0 1px 0 rgb(255 255 255 / 60%) inset;
+  }
+  .tab-bar-indicator {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    width: calc((100% - 12px) / 5);
+    border-radius: 20px;
+    background: rgb(15 23 42 / 7%);
+    transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+    pointer-events: none;
+  }
+  .tab-bar a {
+    position: relative;
+    z-index: 1;
+    gap: 2px;
+    border-radius: 20px;
+    color: #5f6b7d;
+    font-size: 10.5px;
+    letter-spacing: 0.01em;
+  }
+  .tab-bar a svg {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .tab-bar a.active {
+    color: var(--blue, #002d62);
+  }
+  .tab-bar a.active svg {
+    transform: translateY(-1px) scale(1.08);
+  }
+  body {
+    padding-bottom: calc(var(--tabbar-h) + var(--tabbar-gap) * 2 + env(safe-area-inset-bottom));
+  }
+  .accessibility-widget {
+    bottom: calc(var(--tabbar-h) + var(--tabbar-gap) + 14px + env(safe-area-inset-bottom));
+  }
+  :root[data-theme='dark'] .tab-bar {
+    border-color: rgb(255 255 255 / 8%);
+    background: rgb(18 26 44 / 72%);
+    box-shadow:
+      0 10px 30px rgb(0 0 0 / 45%),
+      0 1px 0 rgb(255 255 255 / 6%) inset;
+  }
+  :root[data-theme='dark'] .tab-bar-indicator {
+    background: rgb(255 255 255 / 9%);
+  }
+  :root[data-theme='dark'] .tab-bar a.active {
+    color: white;
+  }
+}
+
+/* Cabecera de la app: más limpia y ligera ---------------------------------- */
+html.is-app .site-header {
+  border-bottom-color: transparent;
+  background: rgb(255 255 255 / 78%);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+html.is-app .site-header.is-scrolled {
+  border-bottom-color: var(--line);
+}
+:root[data-theme='dark'].is-app .site-header {
+  background: rgb(10 17 32 / 78%);
+}
+
+/* Si el HTML ya mostró el logo al arrancar, no se repite su entrada (sin salto visual) */
+.app-launch.from-boot .app-launch-logo img {
+  animation: none;
+}
+#contenido:focus {
+  outline: none;
+}
+
+/* ===== Ajustes tras las pruebas de uso (solo app instalada) ================ */
+
+/* Menú lateral abierto: sin barra inferior ni botón flotante encima */
+html.menu-open .tab-bar,
+html.menu-open .accessibility-widget {
+  opacity: 0;
+  pointer-events: none;
+}
+.mobile-menu-layer {
+  z-index: 400;
+}
+.mobile-drawer {
+  overflow-y: auto;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+.sheet-layer {
+  z-index: 450;
+}
+.drawer-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.drawer-row svg {
+  width: 20px;
+  height: 20px;
+  color: var(--blue);
+}
+
+/* El botón flotante de accesibilidad tapaba contenido: en la app se abre desde el menú */
+html.is-app .accessibility-trigger {
+  display: none;
+}
+
+/* Cabecera mínima: la búsqueda ya está en la barra inferior y el tema en el menú */
+@media (max-width: 760px) {
+  html.is-app .header-main {
+    height: 54px;
+  }
+  html.is-app .header-main > .brand .brand-logo {
+    width: 84px;
+    height: 40px;
+  }
+  html.is-app .header-actions > a[href='/buscar'],
+  html.is-app .header-actions > .theme-toggle {
+    display: none;
+  }
+}
+
+/* Artículo: sin la cabecera de periódico ni la categoría repetida */
+html.is-app .article-masthead {
+  display: none;
+}
+
+/* Compartir: un solo botón con la hoja nativa del teléfono */
+@media (max-width: 760px) {
+  html.is-app .share-actions > a,
+  html.is-app .share-actions > button:not(.share-native) {
+    display: none;
+  }
+  html.is-app .share .share-native {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 14px;
+  }
+}
+
+/* Portada sin "tarjeta dentro de tarjeta" */
+html.is-app .featured-block {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* Enlaces de app: sin subrayado de página web */
+html.is-app a {
+  text-decoration: none;
+}
+
+/* Barra inferior más compacta y legible sobre fotos */
+@media (max-width: 760px) {
+  html.is-app {
+    --tabbar-h: 58px;
+  }
+  .tab-bar {
+    background: rgb(255 255 255 / 82%);
+  }
+}
+
+/* Foro en modo oscuro: la tarjeta salía blanca con el título casi invisible */
+:root[data-theme='dark'] .forum-compose,
+:root[data-theme='dark'] .forum-guidelines {
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+/* Bienvenida: las etiquetas son informativas, no botones */
+.app-launch-features li {
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  color: #c7d2e4;
+}

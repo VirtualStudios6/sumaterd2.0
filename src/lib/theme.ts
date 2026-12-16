@@ -27,9 +27,11 @@ export function applyTheme() {
   const root = document.documentElement
   root.dataset.theme = theme
   root.style.colorScheme = theme
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', theme === 'dark' ? '#0b1220' : '#ffffff')
+  // Durante el arranque de la app la barra de estado lleva el color de marca.
+  if (!root.classList.contains('is-booting') && !document.querySelector('.app-launch'))
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#0b1220' : '#ffffff')
   listeners.forEach((listener) => listener())
 }
 
