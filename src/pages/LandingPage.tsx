@@ -200,10 +200,14 @@ export function LandingPage() {
               juntos una plataforma ciudadana con alcance nacional y en la diáspora.
             </p>
             <div className="landing-join-actions">
-              <button type="button" className="landing-btn light small" disabled>
+              <a
+                href="https://www.patreon.com/cw/SumateRD/membership"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="landing-btn light small"
+              >
                 <HeartHandshake aria-hidden="true" /> Donar
-              </button>
-              <span className="landing-soon">Próximamente</span>
+              </a>
             </div>
           </div>
         </div>
