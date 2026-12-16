@@ -53,13 +53,8 @@ export function LandingPage() {
       </Helmet>
 
       <header className="landing-nav">
-        <Link to="/" className="landing-brand" aria-label={siteName}>
-          <img src="/brand/logo.png" alt={siteName} width="72" height="69" />
-        </Link>
         <nav aria-label="Principal">
-          <Link to="/noticias">Noticias</Link>
-          <Link to="/categoria/cambio">Proyecto Cambio</Link>
-          <Link to="/noticias" className="landing-nav-cta">
+          <Link to="/registro" className="landing-nav-cta">
             Entrar <ArrowRight aria-hidden="true" />
           </Link>
         </nav>
@@ -73,6 +68,13 @@ export function LandingPage() {
           <span className="grid" />
         </div>
         <div className="landing-hero-content">
+          <img
+            src="/brand/logo.png"
+            alt={siteName}
+            className="landing-hero-logo"
+            width="160"
+            height="153"
+          />
           <h1>
             Una oportunidad para <span className="landing-gradient-text">rescatar el país</span>.
           </h1>
