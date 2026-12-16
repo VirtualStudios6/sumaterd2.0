@@ -876,10 +876,28 @@ html.is-app .drawer-social {
 
 /* Súmate */
 .landing-join {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
   margin-top: 40px;
+}
+.landing-join .landing-join-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px 28px;
+}
+.landing-join .landing-join-card > svg {
+  grid-row: span 2;
+  width: 48px;
+  height: 48px;
+}
+.landing-join .landing-join-card h3,
+.landing-join .landing-join-card p {
+  grid-column: 2;
+}
+.landing-join .landing-join-actions {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  margin: 0;
+  padding: 0;
 }
 .landing-join-card {
   display: flex;
@@ -976,8 +994,13 @@ html.is-app .drawer-social {
 @media (max-width: 860px) {
   .landing-features,
   .landing-stories,
-  .landing-join {
+  .landing-join .landing-join-card {
     grid-template-columns: 1fr;
+  }
+  .landing .landing-join .landing-join-card > *,
+  .landing .landing-join .landing-join-actions {
+    grid-column: 1;
+    grid-row: auto;
   }
   .landing-stats {
     gap: 8px;

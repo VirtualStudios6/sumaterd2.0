@@ -5,7 +5,6 @@ import {
   Handshake,
   HeartHandshake,
   Newspaper,
-  UsersRound,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
@@ -135,22 +134,6 @@ export function LandingPage() {
         </p>
         <h2 data-reveal>Hay un lugar para ti en este proyecto.</h2>
         <div className="landing-join">
-          <div className="landing-join-card" data-reveal>
-            <UsersRound aria-hidden="true" />
-            <h3>Únete como ciudadano</h3>
-            <p>
-              Crea tu cuenta, participa en el foro y registra tu interés en Proyecto Cambio. Tu voz
-              cuenta desde el primer día.
-            </p>
-            <div className="landing-join-actions">
-              <Link to="/registro" className="landing-btn primary small">
-                Crear mi cuenta
-              </Link>
-              <Link to="/categoria/cambio" className="landing-btn ghost small">
-                Quiero participar
-              </Link>
-            </div>
-          </div>
           <div className="landing-join-card highlight" data-reveal>
             <Handshake aria-hidden="true" />
             <h3>Aliados e inversión</h3>
