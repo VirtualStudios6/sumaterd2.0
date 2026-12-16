@@ -41,12 +41,15 @@ export function AiSummaryButton({ compact = false }: { compact?: boolean }) {
               <span className="sheet-icon" aria-hidden="true">
                 <Sparkles />
               </span>
-              <h2 id="ai-sheet-title">Resumen con IA</h2>
+              <h2 id="ai-sheet-title">Esta función aún no está lista</h2>
               <p>
-                Muy pronto podrás obtener un resumen de cada artículo en segundos, con los puntos
-                clave para leer en movimiento.
+                Estamos trabajando en el <strong>resumen con IA</strong>. Muy pronto podrás obtener
+                los puntos clave de cada artículo en segundos.
               </p>
               <span className="sheet-badge">Próximamente</span>
+              <button type="button" className="button full sheet-ok" onClick={() => setOpen(false)}>
+                Entendido
+              </button>
             </div>
           </div>,
           document.body,

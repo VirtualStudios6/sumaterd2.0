@@ -425,7 +425,6 @@ html.is-app .accessibility-trigger {
     width: 84px;
     height: 40px;
   }
-  html.is-app .header-actions > a[href='/buscar'],
   html.is-app .header-actions > .theme-toggle {
     display: none;
   }
@@ -824,4 +823,15 @@ html.is-app .fit-image:not(.natural) > img {
 }
 :root[data-theme='dark'] .mobile-drawer nav.drawer-list a.drawer-row.active {
   color: white;
+}
+
+/* Pestaña Donar de la barra inferior */
+.tab-bar a.tab-donate svg {
+  color: #e11d48;
+}
+.sheet .sheet-ok {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 18px;
+  border-radius: 14px;
 }

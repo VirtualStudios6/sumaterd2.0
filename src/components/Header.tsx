@@ -270,13 +270,15 @@ export function MobileTabBar() {
     { to: '/noticias', label: 'Inicio', icon: Home, end: true },
     { to: '/categoria/opinion', label: 'Foro', icon: MessageCircle },
     { to: '/categoria/cambio', label: 'Cambio', icon: Vote },
-    { to: '/buscar', label: 'Buscar', icon: Search },
+    // Donar abre Patreon fuera de la app; la búsqueda está en la cabecera.
+    { to: DONATE_URL, label: 'Donar', icon: HeartHandshake, external: true },
     { to: user ? '/perfil' : '/login', label: 'Mi cuenta', icon: UserRound },
   ]
   const pathname = useLocation().pathname.replace(/(.)\/$/, '$1')
-  const activeIndex = tabs.findIndex(({ to, end }) =>
-    end ? pathname === to : pathname === to || pathname.startsWith(`${to}/`),
-  )
+  const activeIndex = tabs.findIndex(({ to, end, external }) => {
+    if (external) return false
+    return end ? pathname === to : pathname === to || pathname.startsWith(`${to}/`)
+  })
   return (
     <nav className="tab-bar" aria-label="Navegación de la app">
       {activeIndex >= 0 && (
@@ -286,12 +288,19 @@ export function MobileTabBar() {
           style={{ transform: `translateX(${activeIndex * 100}%)` }}
         />
       )}
-      {tabs.map(({ to, label, icon: Icon, end }) => (
-        <NavLink key={label} to={to} end={end}>
-          <Icon aria-hidden="true" />
-          <span>{label}</span>
-        </NavLink>
-      ))}
+      {tabs.map(({ to, label, icon: Icon, end, external }) =>
+        external ? (
+          <a key={label} href={to} target="_blank" rel="noopener noreferrer" className="tab-donate">
+            <Icon aria-hidden="true" />
+            <span>{label}</span>
+          </a>
+        ) : (
+          <NavLink key={label} to={to} end={end}>
+            <Icon aria-hidden="true" />
+            <span>{label}</span>
+          </NavLink>
+        ),
+      )}
     </nav>
   )
 }
