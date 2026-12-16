@@ -57,7 +57,7 @@ export function LandingPage() {
 
       <header className="landing-nav">
         <Link to="/" className="landing-brand" aria-label={siteName}>
-          <img src="/brand/logo.png" alt={siteName} width="104" height="48" />
+          <img src="/brand/logo.png" alt={siteName} width="72" height="69" />
         </Link>
         <nav aria-label="Principal">
           <Link to="/noticias">Noticias</Link>
@@ -76,9 +76,6 @@ export function LandingPage() {
           <span className="grid" />
         </div>
         <div className="landing-hero-content">
-          <p className="landing-kicker">
-            Plataforma ciudadana · República Dominicana
-          </p>
           <h1>
             Una oportunidad para <span className="landing-gradient-text">rescatar el país</span>.
           </h1>
