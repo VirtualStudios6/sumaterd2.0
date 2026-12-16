@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ComponentType } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { PageTransitionSplash } from '../components/PageTransitionSplash'
+import { ContentSkeleton } from '../components/Ui'
 import { PublicLayout } from '../layouts/PublicLayout'
 import { isInstalledApp } from '../lib/appMode'
 
@@ -9,6 +10,16 @@ function lazyPage<T extends ComponentType>(loader: () => Promise<{ default: T }>
 }
 
 function RouteLoadingFallback() {
+  // En la app, la cabecera y la barra inferior siguen visibles: solo el contenido muestra un esqueleto.
+  if (isInstalledApp() && !window.location.pathname.startsWith('/admin'))
+    return (
+      <div className="container">
+        <ContentSkeleton
+          variant={window.location.pathname.startsWith('/articulo/') ? 'article' : 'list'}
+          label="Cargando"
+        />
+      </div>
+    )
   return <PageTransitionSplash />
 }
 

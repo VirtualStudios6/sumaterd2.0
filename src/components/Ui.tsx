@@ -82,3 +82,40 @@ export function ConfirmDialog({
     </div>
   )
 }
+
+/** Esqueleto de carga con la forma del contenido (en lugar de un "Cargando…"). */
+export function ContentSkeleton({
+  variant,
+  label,
+}: {
+  variant: 'home' | 'article' | 'list'
+  label: string
+}) {
+  const cards = variant === 'article' ? 0 : 3
+  return (
+    <div className={`skeleton skeleton-${variant}`} role="status" aria-label={`${label}…`}>
+      {variant === 'article' ? (
+        <>
+          <span className="sk sk-eyebrow" />
+          <span className="sk sk-title" />
+          <span className="sk sk-title short" />
+          <span className="sk sk-line" />
+          <span className="sk sk-line short" />
+          <span className="sk sk-media" />
+          <span className="sk sk-line" />
+          <span className="sk sk-line" />
+          <span className="sk sk-line short" />
+        </>
+      ) : (
+        Array.from({ length: cards }, (_, index) => (
+          <div className="sk-card" key={index}>
+            <span className="sk sk-media" />
+            <span className="sk sk-eyebrow" />
+            <span className="sk sk-title" />
+            <span className="sk sk-line short" />
+          </div>
+        ))
+      )}
+    </div>
+  )
+}

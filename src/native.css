@@ -487,3 +487,79 @@ html.is-app a {
   background: none;
   color: #c7d2e4;
 }
+
+/* Esqueletos de carga ------------------------------------------------------ */
+.skeleton {
+  padding-inline: 14px;
+  display: grid;
+  gap: 28px;
+  padding-block: 20px;
+}
+.skeleton-article {
+  gap: 12px;
+  max-width: 720px;
+  margin-inline: auto;
+}
+.sk-card {
+  display: grid;
+  gap: 10px;
+}
+.sk {
+  display: block;
+  height: 14px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 55%) 50%, transparent 100%)
+    var(--soft, #eef1f5);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: sk-shimmer 1.3s ease-in-out infinite;
+}
+.sk-media {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+}
+.sk-eyebrow {
+  width: 30%;
+  height: 11px;
+}
+.sk-title {
+  height: 24px;
+}
+.sk-line {
+  width: 100%;
+}
+.sk.short {
+  width: 62%;
+}
+:root[data-theme='dark'] .sk {
+  background-color: rgb(255 255 255 / 7%);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(255 255 255 / 6%) 50%,
+    transparent 100%
+  );
+}
+@keyframes sk-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk {
+    animation: none;
+  }
+}
+
+/* Imágenes en la app: llenan el recuadro, sin franjas desenfocadas.
+   La portada del artículo (.natural) se sigue viendo completa. */
+html.is-app .fit-image:not(.natural)::before {
+  display: none;
+}
+html.is-app .fit-image:not(.natural) > img {
+  object-fit: cover;
+}

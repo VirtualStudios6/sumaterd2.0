@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useSearchParams } from 'react-router-dom'
 import { ArticleCard, categoryName } from '../components/ArticleParts'
-import { ErrorState, Spinner } from '../components/Ui'
+import { ContentSkeleton, ErrorState } from '../components/Ui'
 import { CATEGORIES, isPublicCategory } from '../lib/constants'
 import { useRevealOnScroll } from '../lib/reveal'
 import { getPublishedArticles } from '../services/articles'
@@ -168,7 +168,7 @@ export function SearchPage() {
 
       {error && <ErrorState message={error} />}
       {loading ? (
-        <Spinner label="Cargando artículos" />
+        <ContentSkeleton variant="list" label="Cargando artículos" />
       ) : searching ? (
         <section className="search-results" aria-live="polite">
           <p className="search-count">

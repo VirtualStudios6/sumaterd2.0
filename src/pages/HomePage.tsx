@@ -5,7 +5,7 @@ import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useSiteSettings } from '../app/SiteSettingsProvider'
 import { ArticleCard, ArticleMeta, CategoryBadge, FitImage } from '../components/ArticleParts'
-import { EmptyState, ErrorState, Spinner } from '../components/Ui'
+import { ContentSkeleton, EmptyState, ErrorState } from '../components/Ui'
 import { db } from '../firebase/client'
 import { CATEGORIES, isPublicCategory } from '../lib/constants'
 import { useRevealOnScroll } from '../lib/reveal'
@@ -155,7 +155,7 @@ export function HomePage() {
       </Helmet>
       <div className="container home">
         {loading ? (
-          <Spinner label="Cargando portada" />
+          <ContentSkeleton variant="home" label="Cargando portada" />
         ) : (
           <>
             {loadError && <ErrorState message={loadError} />}

@@ -260,7 +260,7 @@ export function MobileTabBar() {
     { to: '/categoria/opinion', label: 'Foro', icon: MessageCircle },
     { to: '/categoria/cambio', label: 'Cambio', icon: Vote },
     { to: '/buscar', label: 'Buscar', icon: Search },
-    { to: user ? '/perfil' : '/login', label: user ? 'Perfil' : 'Entrar', icon: UserRound },
+    { to: user ? '/perfil' : '/login', label: 'Mi cuenta', icon: UserRound },
   ]
   const pathname = useLocation().pathname.replace(/(.)\/$/, '$1')
   const activeIndex = tabs.findIndex(({ to, end }) =>

@@ -44,7 +44,8 @@ export function FitImage({
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
-        {...(priority ? { fetchPriority: 'high' as const } : {})}
+        // React 18 solo reconoce el atributo en minúsculas.
+        {...(priority ? { fetchpriority: 'high' } : {})}
       />
     </span>
   )
@@ -149,9 +150,13 @@ export function signatureFor(
 }
 
 export function ArticleMeta({ article, compact = false }: { article: Article; compact?: boolean }) {
+  // El mismo nombre que firma al final: el autor con perfil o, si no, quien lo publicó.
+  const byline = article.authorProfileId
+    ? article.authorName
+    : article.publisher?.name || article.authorName
   return (
     <div className="meta">
-      {!compact && <span className="meta-author">{article.authorName}</span>}
+      {!compact && <span className="meta-author">{byline}</span>}
       <span>{formatDate(article.publishedAt || article.updatedAt)}</span>
       <span>
         <Clock aria-hidden="true" /> {article.readingTime} min de lectura

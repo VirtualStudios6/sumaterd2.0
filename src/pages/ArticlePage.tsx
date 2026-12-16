@@ -16,7 +16,7 @@ import {
 import { AiSummaryButton, ArticleAppBar } from '../components/ArticleAppBar'
 import { AuthorBox } from '../components/AuthorParts'
 import { ListenButton } from '../components/ListenButton'
-import { EmptyState, ErrorState, Spinner } from '../components/Ui'
+import { ContentSkeleton, EmptyState, ErrorState } from '../components/Ui'
 import { isPublicCategory, SITE_URL } from '../lib/constants'
 import { getArticleBySlug, getRelated } from '../services/articles'
 import { getAuthorById } from '../services/authors'
@@ -59,7 +59,7 @@ export function ArticlePage() {
   if (loading)
     return (
       <div className="container page">
-        <Spinner label="Cargando artículo" />
+        <ContentSkeleton variant="article" label="Cargando artículo" />
       </div>
     )
   if (error)
