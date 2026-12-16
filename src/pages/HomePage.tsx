@@ -1,5 +1,5 @@
 import { collection, getDocs, limit, orderBy, query, where } from 'firebase/firestore'
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
@@ -7,7 +7,7 @@ import { useSiteSettings } from '../app/SiteSettingsProvider'
 import { ArticleCard, ArticleMeta, CategoryBadge, FitImage } from '../components/ArticleParts'
 import { ContentSkeleton, EmptyState, ErrorState } from '../components/Ui'
 import { db } from '../firebase/client'
-import { CATEGORIES, isPublicCategory } from '../lib/constants'
+import { isPublicCategory } from '../lib/constants'
 import { useRevealOnScroll } from '../lib/reveal'
 import { getFeedArticles } from '../services/articles'
 import type { Article, CarouselPanel } from '../types'
@@ -137,17 +137,6 @@ export function HomePage() {
   // Con orden manual, el primero del feed es la portada; si no, se usa el destacado.
   const main = (manualOrder ? undefined : articles.find((a) => a.featured)) || articles[0]
   const rest = articles.filter((a) => a.id !== main?.id)
-  const categoryDetails: Record<string, string> = {
-    opinion: 'Un foro abierto para conversar con respeto.',
-    sociedad: 'Comunidades, vida cotidiana y la política que nos afecta.',
-    cultura: 'Arte, música, tradiciones e identidad dominicana.',
-    cambio: 'Ideas y participación para construir una nueva opción.',
-    migracion: 'La migración haitiana y su impacto en el país.',
-    religion: 'Fe, iglesias y valores en la vida dominicana.',
-    loteria: 'Resultados, sorteos y todo sobre la lotería.',
-    deporte: 'Béisbol, atletas y la pasión deportiva dominicana.',
-    musica: 'Merengue, bachata, dembow y los artistas del país.',
-  }
   return (
     <>
       <Helmet>
@@ -208,20 +197,6 @@ export function HomePage() {
                 </div>
               </section>
             )}
-            <section className="category-strip">
-              <h2>Temas de conversación</h2>
-              <div>
-                {CATEGORIES.map((c) => (
-                  <Link key={c.slug} to={`/categoria/${c.slug}`}>
-                    <div>
-                      <strong>{c.name}</strong>
-                      <ArrowUpRight aria-hidden="true" />
-                    </div>
-                    <span>{categoryDetails[c.slug]}</span>
-                  </Link>
-                ))}
-              </div>
-            </section>
             <section className="home-participation-cta">
               <div>
                 <p className="eyebrow">{settings.participationEyebrow}</p>

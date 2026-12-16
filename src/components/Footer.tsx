@@ -1,7 +1,6 @@
 import { Instagram, Youtube } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useSiteSettings } from '../app/SiteSettingsProvider'
-import { CATEGORIES } from '../lib/constants'
 import { TelegramIcon, WhatsAppIcon } from './ArticleParts'
 import { Brand } from './Brand'
 
@@ -59,15 +58,6 @@ export function Footer() {
             ))}
           </div>
         </div>
-        <nav aria-label="Secciones">
-          <strong>Secciones</strong>
-          <Link to="/noticias">Noticias</Link>
-          {CATEGORIES.map((c) => (
-            <Link key={c.slug} to={`/categoria/${c.slug}`}>
-              {c.name}
-            </Link>
-          ))}
-        </nav>
         <nav aria-label="Información">
           <strong>SumateRD</strong>
           <Link to="/sobre-nosotros">Sobre nosotros</Link>
