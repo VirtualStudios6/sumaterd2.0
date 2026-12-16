@@ -406,11 +406,18 @@ html.is-app .drawer-social {
   z-index: 50;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
   padding: calc(14px + env(safe-area-inset-top)) clamp(18px, 4vw, 48px) 14px;
   background: linear-gradient(rgb(5 11 24 / 80%), rgb(5 11 24 / 0%));
   backdrop-filter: blur(6px);
+}
+.landing-brand {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  display: flex;
+  transform: translateX(-50%);
 }
 .landing-brand img {
   width: 96px;
@@ -445,7 +452,7 @@ html.is-app .drawer-social {
   width: 16px;
   height: 16px;
 }
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .landing-nav nav a:not(.landing-nav-cta) {
     display: none;
   }

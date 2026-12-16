@@ -48,7 +48,7 @@ export function LandingPage() {
   return (
     <div className="landing">
       <Helmet>
-        <title>{siteName} — Súmate a una nueva forma de hacer país</title>
+        <title>{siteName} — Una oportunidad para rescatar el país</title>
         <meta
           name="description"
           content="SumateRD: noticias, opinión y participación ciudadana para construir una nueva democracia en República Dominicana."
@@ -80,7 +80,7 @@ export function LandingPage() {
             Plataforma ciudadana · República Dominicana
           </p>
           <h1>
-            Una nueva forma de <span className="landing-gradient-text">hacer país</span>.
+            Una oportunidad para <span className="landing-gradient-text">rescatar el país</span>.
           </h1>
           <p className="landing-lead">
             Noticias, opinión y participación en un solo lugar. Súmate a la comunidad que está
