@@ -1,13 +1,16 @@
 import {
   Accessibility,
   Download,
+  HeartHandshake,
   Facebook,
   Home,
   Instagram,
+  LogIn,
   LogOut,
   Menu,
   MessageCircle,
   Search,
+  UserPlus,
   UserRound,
   Vote,
   X,
@@ -17,8 +20,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '../app/AuthProvider'
-import { isInstalledApp } from '../lib/appMode'
-import { CATEGORIES } from '../lib/constants'
+import { CATEGORIES, DONATE_URL } from '../lib/constants'
 import { logoutUser } from '../services/auth'
 import { OPEN_ACCESSIBILITY_EVENT } from './AccessibilityMenu'
 import { TelegramIcon, WhatsAppIcon } from './ArticleParts'
@@ -57,9 +59,6 @@ const SOCIAL_LINKS = [
   { label: 'WhatsApp', href: '', className: 'whatsapp', icon: <WhatsAppIcon /> },
   { label: 'Telegram', href: '', className: 'telegram', icon: <TelegramIcon /> },
 ]
-
-// Ya están en la barra inferior de la app; no se repiten en el menú lateral.
-const DRAWER_HIDDEN = ['opinion', 'cambio']
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -168,49 +167,47 @@ export function Header() {
               aria-label="Menú"
               onClick={(event) => event.stopPropagation()}
             >
-              <div className="drawer-head">
-                <Brand to="/noticias" />
+              <div className="drawer-hero">
+                <img
+                  src="/brand/logo-completo.webp"
+                  alt="Súmate RD, Partido Independiente de Ideales Duartianos"
+                  width="720"
+                  height="462"
+                />
                 <button
-                  className="icon-button"
+                  className="drawer-close"
                   onClick={() => setOpen(false)}
                   aria-label="Cerrar menú"
                 >
                   <X />
                 </button>
               </div>
-              <nav>
-                <NavLink to="/noticias" end>
-                  Inicio
+              <nav className="drawer-list" aria-label="Menú">
+                <NavLink to="/noticias" end className="drawer-row">
+                  <Home aria-hidden="true" /> Inicio
                 </NavLink>
-                {CATEGORIES.filter((c) => !DRAWER_HIDDEN.includes(c.slug)).map((c) => (
-                  <NavLink key={c.slug} to={`/categoria/${c.slug}`}>
-                    {c.name}
-                  </NavLink>
-                ))}
-              </nav>
-              <div className="drawer-account">
                 {user ? (
                   <>
-                    <Link className="button secondary full" to="/perfil">
-                      <UserRound /> Mi perfil
-                    </Link>
-                    <button className="button ghost full" onClick={() => void logoutUser()}>
-                      <LogOut /> Cerrar sesión
+                    <NavLink to="/perfil" className="drawer-row">
+                      <UserRound aria-hidden="true" /> Mi perfil
+                    </NavLink>
+                    <button type="button" className="drawer-row" onClick={() => void logoutUser()}>
+                      <LogOut aria-hidden="true" /> Cerrar sesión
                     </button>
                   </>
                 ) : (
                   <>
-                    <Link className="button full" to="/registro">
-                      Crear cuenta
-                    </Link>
-                    <Link className="button secondary full" to="/login">
-                      Iniciar sesión
-                    </Link>
+                    <NavLink to="/registro" className="drawer-row">
+                      <UserPlus aria-hidden="true" /> Crear cuenta
+                    </NavLink>
+                    <NavLink to="/login" className="drawer-row">
+                      <LogIn aria-hidden="true" /> Iniciar sesión
+                    </NavLink>
                   </>
                 )}
-              </div>
-              <ThemeSwitchRow className="drawer-theme" />
-              {isInstalledApp() && (
+              </nav>
+              <div className="drawer-list drawer-group">
+                <ThemeSwitchRow className="drawer-row drawer-theme" />
                 <button
                   type="button"
                   className="drawer-row"
@@ -221,12 +218,20 @@ export function Header() {
                 >
                   <Accessibility aria-hidden="true" /> Accesibilidad
                 </button>
-              )}
+                <a
+                  className="drawer-row drawer-donate"
+                  href={DONATE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <HeartHandshake aria-hidden="true" /> Donar
+                </a>
+              </div>
               <div className="drawer-social" aria-label="Redes sociales">
                 <span>Síguenos</span>
                 <div>
-                  {SOCIAL_LINKS.filter(({ href }) => href).map(
-                    ({ label, href, className, icon }) => (
+                  {SOCIAL_LINKS.map(({ label, href, className, icon }) =>
+                    href ? (
                       <a
                         key={label}
                         className={`social-strip-icon ${className}`}
@@ -237,16 +242,20 @@ export function Header() {
                       >
                         {icon}
                       </a>
+                    ) : (
+                      <span
+                        key={label}
+                        className={`social-strip-icon ${className} is-soon`}
+                        role="img"
+                        aria-label={`${label} de SumateRD (próximamente)`}
+                        title="Próximamente"
+                      >
+                        {icon}
+                      </span>
                     ),
                   )}
                 </div>
               </div>
-              <nav className="drawer-legal" aria-label="Información">
-                <Link to="/sobre-nosotros">Sobre nosotros</Link>
-                <Link to="/privacidad">Privacidad</Link>
-                <Link to="/contacto">Contacto</Link>
-                {!isInstalledApp() && <Link to="/app">Descargar la app</Link>}
-              </nav>
             </div>
           </div>,
           document.body,
