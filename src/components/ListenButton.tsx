@@ -110,7 +110,11 @@ export function ListenButton({ title, summary }: { title: string; summary?: stri
         className="listen-button"
         onClick={status === 'playing' ? pause : play}
         aria-label={
-          status === 'playing' ? 'Pausar lectura' : status === 'paused' ? 'Continuar lectura' : 'Escuchar artículo'
+          status === 'playing'
+            ? 'Pausar lectura'
+            : status === 'paused'
+              ? 'Continuar lectura'
+              : 'Escuchar artículo'
         }
       >
         {status === 'playing' ? (

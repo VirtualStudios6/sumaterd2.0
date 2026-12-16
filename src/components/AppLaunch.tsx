@@ -125,9 +125,7 @@ export function AppLaunch() {
         <div className="app-launch-loader" aria-hidden="true">
           <span />
         </div>
-        {welcomed && phase !== 'welcome' && (
-          <p className="app-launch-again">Bienvenido de nuevo</p>
-        )}
+        {welcomed && phase !== 'welcome' && <p className="app-launch-again">Bienvenido de nuevo</p>}
       </div>
 
       {phase === 'welcome' && (

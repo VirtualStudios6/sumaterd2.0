@@ -17,10 +17,10 @@ export const isPublicCategory = (slug: CategorySlug) => PUBLIC_CATEGORY_SLUGS.in
 
 /** APK de Android que se ofrece para descarga directa (public/descargas). */
 export const ANDROID_APK = {
-  url: '/descargas/sumaterd.apk?v=1.2.0',
-  version: '1.2.0',
+  url: '/descargas/sumaterd.apk?v=1.3.0',
+  version: '1.3.0',
   /** versionCode del APK publicado: si la app instalada tiene uno menor, se avisa al entrar. */
-  versionCode: 3,
+  versionCode: 4,
   size: '1,6 MB',
   minAndroid: 'Android 7.0 o superior',
 }
