@@ -85,10 +85,8 @@
   color: var(--ink);
 }
 :root[data-theme='dark'] .brand-logo {
-  /* El logo tiene fondo claro: una placa suave lo integra en oscuro */
-  background: rgb(255 255 255 / 92%);
-  border-radius: 10px;
-  padding: 3px 6px;
+  /* Logo PNG transparente: un contorno claro mantiene legible la "RD" azul sobre fondo oscuro */
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 70%)) drop-shadow(0 0 6px rgb(255 255 255 / 18%));
 }
 
 /* Botones */

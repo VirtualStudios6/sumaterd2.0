@@ -23,6 +23,24 @@ service cloud.firestore {
       allow get, list: if resource.data.active == true || admin();
       allow create, update, delete: if admin();
     }
+    match /notifications/{notificationId} {
+      allow get, list: if resource.data.active == true || admin();
+      allow create: if admin()
+        && request.resource.data.keys().hasOnly(['title', 'body', 'link', 'active', 'createdAt'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 80
+        && request.resource.data.body is string
+        && request.resource.data.body.size() <= 300
+        && request.resource.data.link is string
+        && request.resource.data.link.size() <= 500
+        && request.resource.data.active is bool
+        && request.resource.data.createdAt == request.time;
+      allow update: if admin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active'])
+        && request.resource.data.active is bool;
+      allow delete: if admin();
+    }
     match /categories/{categoryId} {
       allow read: if resource.data.active == true || admin();
       allow write: if admin();

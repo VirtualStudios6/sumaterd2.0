@@ -1,4 +1,5 @@
 import {
+  Bell,
   ExternalLink,
   FileText,
   Images,
@@ -53,6 +54,9 @@ export function AdminLayout() {
       </NavLink>
       <NavLink to="/admin/carousel">
         <Images /> Portada
+      </NavLink>
+      <NavLink to="/admin/notifications">
+        <Bell /> Notificaciones
       </NavLink>
       <NavLink to="/admin/forum">
         <MessageSquareText /> Foro

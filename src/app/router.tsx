@@ -93,6 +93,11 @@ const ArticleEditorPage = lazyPage(() =>
 const ArticlePreviewPage = lazyPage(() =>
   import('../pages/admin/ArticlePreviewPage').then((m) => ({ default: m.ArticlePreviewPage })),
 )
+const NotificationsAdminPage = lazyPage(() =>
+  import('../pages/admin/NotificationsAdminPage').then((m) => ({
+    default: m.NotificationsAdminPage,
+  })),
+)
 const CarouselAdminPage = lazyPage(() =>
   import('../pages/admin/CarouselAdminPage').then((m) => ({ default: m.CarouselAdminPage })),
 )
@@ -165,6 +170,7 @@ const routes = [
       { path: 'authors/new', element: wait(<AuthorEditorPage />) },
       { path: 'authors/:id/edit', element: wait(<AuthorEditorPage />) },
       { path: 'carousel', element: wait(<CarouselAdminPage />) },
+      { path: 'notifications', element: wait(<NotificationsAdminPage />) },
       { path: 'forum', element: wait(<ForumAdminPage />) },
       { path: 'users', element: wait(<UsersAdminPage />) },
       { path: 'change', element: wait(<ChangeInterestsAdminPage />) },

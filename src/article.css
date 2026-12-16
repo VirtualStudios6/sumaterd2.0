@@ -1,0 +1,128 @@
+/* ========================================================================= */
+/* Página de artículo: proporciones de lectura editorial                      */
+/* ========================================================================= */
+
+/* La columna de lectura no se ensancha: ~70 caracteres por línea */
+.article-page .container.narrow {
+  width: min(100% - 40px, 720px);
+}
+
+/* Sin la cabecera de periódico (repetía el logo y la categoría) */
+.article-masthead {
+  display: none;
+}
+
+/* Cabecera ------------------------------------------------------------------ */
+.article-page .article-header {
+  padding-top: 8px;
+}
+.article-page .article-header h1 {
+  margin: 14px 0 16px;
+  font-size: clamp(32px, 4.4vw, 50px);
+  line-height: 1.1;
+}
+.article-page .dek {
+  font-size: clamp(18.5px, 1.6vw, 21px);
+  line-height: 1.5;
+}
+.article-page .article-header .meta {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  font-size: 14px;
+}
+.article-page .article-tools {
+  justify-content: flex-start;
+  margin-top: 16px;
+}
+
+/* Portada: más ancha que el texto, completa y sin franjas desenfocadas -------- */
+.article-page .article-cover {
+  width: min(100% - 40px, 1040px);
+  margin: 36px auto 44px;
+}
+.article-page .article-cover .fit-image::before,
+.article-page .prose .fit-image::before {
+  display: none;
+}
+.article-page .article-cover .fit-image,
+.article-page .prose .fit-image {
+  background: none;
+}
+.article-page .article-cover .fit-image > img {
+  width: 100%;
+  height: auto;
+  max-height: 78vh;
+  object-fit: cover;
+}
+.article-page .prose .fit-image > img {
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+/* Texto: más grande y con un interlineado cómodo ----------------------------- */
+.article-page .prose {
+  font-size: 20px;
+  line-height: 1.7;
+}
+.article-page .prose p {
+  margin: 0 0 1.15em;
+}
+.article-page .prose h2 {
+  font-size: 30px;
+}
+.article-page .prose h3 {
+  font-size: 24px;
+}
+
+/* Cierre: firma, compartir y autor con aire entre bloques ---------------------- */
+.article-page .article-signature {
+  margin-top: 44px;
+}
+.article-page .related {
+  margin-top: 72px;
+}
+
+/* Móvil ---------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .article-page .container.narrow {
+    width: min(100% - 36px, 720px);
+  }
+  .article-page .article-header h1 {
+    font-size: 31px;
+    line-height: 1.12;
+  }
+  .article-page .dek {
+    font-size: 18px;
+  }
+  .article-page .article-header .meta {
+    font-size: 13.5px;
+  }
+  /* Portada de borde a borde, como en las apps de noticias */
+  .article-page .article-cover {
+    width: 100%;
+    margin: 26px 0 30px;
+  }
+  .article-page .article-cover .fit-image {
+    border-radius: 0;
+  }
+  .article-page .article-cover .fit-image > img {
+    max-height: 70vh;
+  }
+  .article-page .prose {
+    font-size: 18.5px;
+    line-height: 1.65;
+  }
+  .article-page .prose h2 {
+    font-size: 24px;
+  }
+  .article-page .prose h3 {
+    font-size: 21px;
+  }
+  .article-page .related {
+    margin-top: 48px;
+  }
+}

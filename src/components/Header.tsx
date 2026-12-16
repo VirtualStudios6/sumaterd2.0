@@ -23,6 +23,7 @@ import { logoutUser } from '../services/auth'
 import { OPEN_ACCESSIBILITY_EVENT } from './AccessibilityMenu'
 import { TelegramIcon, WhatsAppIcon } from './ArticleParts'
 import { Brand } from './Brand'
+import { NotificationBell } from './NotificationBell'
 import { ThemeSwitchRow, ThemeToggle } from './ThemeToggle'
 
 // Para activar una red, pon su URL en `href`.
@@ -112,6 +113,7 @@ export function Header() {
           <Link className="text-button desktop-only header-app-link" to="/app">
             <Download aria-hidden="true" /> App
           </Link>
+          <NotificationBell />
           <Link className="icon-button" to="/buscar" aria-label="Buscar">
             <Search />
           </Link>

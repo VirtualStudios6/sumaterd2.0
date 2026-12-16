@@ -54,6 +54,18 @@ beforeEach(async () => {
     await setDoc(doc(db, 'cedulaReservations/00113918296'), { uid: 'alice' })
     await setDoc(doc(db, 'changeInterests/hash'), { email: 'private@example.test' })
     await setDoc(doc(db, 'carousel/panel'), { active: true, title: 'Panel' })
+    await setDoc(doc(db, 'notifications/visible'), {
+      active: true,
+      title: 'Aviso',
+      body: '',
+      link: '',
+    })
+    await setDoc(doc(db, 'notifications/hidden'), {
+      active: false,
+      title: 'Oculto',
+      body: '',
+      link: '',
+    })
   })
 })
 afterAll(async () => env.cleanup())
@@ -186,5 +198,27 @@ describe('reglas Firestore', () => {
     const db = env.authenticatedContext('editor').firestore()
     await assertSucceeds(setDoc(doc(db, 'articles/from-profile-admin'), { status: 'draft' }))
     await assertSucceeds(updateDoc(doc(db, 'carousel/panel'), { active: false }))
+  })
+  it('notificaciones: el público lee solo las visibles y solo el admin publica', async () => {
+    const visitor = env.unauthenticatedContext().firestore()
+    await assertSucceeds(getDoc(doc(visitor, 'notifications/visible')))
+    await assertFails(getDoc(doc(visitor, 'notifications/hidden')))
+    const nuevo = {
+      title: 'Nuevo aviso',
+      body: 'Texto',
+      link: '/noticias',
+      active: true,
+      createdAt: serverTimestamp(),
+    }
+    await assertFails(setDoc(doc(visitor, 'notifications/x'), nuevo))
+    await assertFails(
+      setDoc(doc(env.authenticatedContext('bob').firestore(), 'notifications/x'), nuevo),
+    )
+    const admin = env.authenticatedContext('editor', { admin: true }).firestore()
+    await assertSucceeds(setDoc(doc(admin, 'notifications/x'), nuevo))
+    await assertFails(setDoc(doc(admin, 'notifications/y'), { ...nuevo, extra: true }))
+    await assertFails(setDoc(doc(admin, 'notifications/z'), { ...nuevo, title: 'ab' }))
+    await assertSucceeds(updateDoc(doc(admin, 'notifications/visible'), { active: false }))
+    await assertFails(updateDoc(doc(admin, 'notifications/hidden'), { title: 'Cambiado' }))
   })
 })
