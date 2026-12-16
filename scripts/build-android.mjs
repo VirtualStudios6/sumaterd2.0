@@ -34,6 +34,8 @@ const password = process.env.SUMATERD_KEYSTORE_PASSWORD
 const sdkPath =
   process.env.ANDROID_SDK || join(process.env.LOCALAPPDATA || '', 'Android', 'Sdk')
 const jdkPath = process.env.JDK_PATH || 'C:/Program Files/Java/jdk-17'
+// Bubblewrap llama a keytool por nombre: el JDK debe estar en el PATH.
+process.env.PATH = `${join(jdkPath, 'bin')}${process.platform === 'win32' ? ';' : ':'}${process.env.PATH}`
 
 if (!password || password.length < 6) {
   console.error('Define SUMATERD_KEYSTORE_PASSWORD (mínimo 6 caracteres).')
@@ -77,8 +79,12 @@ if (existsSync(manifestFile)) {
 }
 if (process.env.APP_VERSION_CODE) {
   twaManifest.appVersionCode = Number(process.env.APP_VERSION_CODE)
-  twaManifest.appVersionName = `1.0.${twaManifest.appVersionCode - 1}`
+  twaManifest.appVersionName =
+    process.env.APP_VERSION_NAME || `1.0.${twaManifest.appVersionCode - 1}`
 }
+// La app informa su versión al abrir: la web avisa cuando hay un APK más nuevo
+// (ANDROID_APK.versionCode en src/lib/constants.ts).
+twaManifest.startUrl = `/?source=twa&app_version=${twaManifest.appVersionCode}`
 twaManifest.signingKey = { path: keystore, alias: KEY_ALIAS }
 
 await mkdir(projectDir, { recursive: true })

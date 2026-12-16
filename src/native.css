@@ -563,3 +563,34 @@ html.is-app .fit-image:not(.natural)::before {
 html.is-app .fit-image:not(.natural) > img {
   object-fit: cover;
 }
+
+/* Aviso de nueva versión de la app ------------------------------------------- */
+.update-icon {
+  background: linear-gradient(135deg, #2563eb, #dc2626);
+}
+.update-sheet .update-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 18px;
+  border-radius: 16px;
+  font-size: 16px;
+}
+.update-sheet .update-download svg {
+  width: 18px;
+  height: 18px;
+}
+.update-later {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 6px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}

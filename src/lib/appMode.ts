@@ -33,13 +33,46 @@ export function isInstalledApp(): boolean {
   return Boolean(detected)
 }
 
+const ANDROID_KEY = 'sumaterd:android-app'
+const VERSION_KEY = 'sumaterd:android-version'
+
+/**
+ * Si la app abierta es el APK de Android, devuelve su versionCode (1 si es un APK antiguo que
+ * aún no lo informa). Devuelve null en la web y en la PWA instalada (no tienen APK que actualizar).
+ * Cada APK abre /?source=twa&app_version=<versionCode>; se recuerda en el teléfono.
+ */
+export function installedAndroidVersion(): number | null {
+  try {
+    if (localStorage.getItem(ANDROID_KEY) !== '1') return null
+    return Number(localStorage.getItem(VERSION_KEY)) || 1
+  } catch {
+    return null
+  }
+}
+
+function rememberAndroidApp(params: URLSearchParams) {
+  const isTwa = params.get('source') === 'twa' || document.referrer.startsWith('android-app://')
+  if (!isTwa) return
+  try {
+    localStorage.setItem(ANDROID_KEY, '1')
+    const version = Number(params.get('app_version'))
+    // Un arranque sin app_version solo cuenta como versión 1 si no conocíamos otra
+    // (los enlaces que abren la app directamente tampoco la traen).
+    if (version > 0) localStorage.setItem(VERSION_KEY, String(version))
+  } catch {
+    // ignorar
+  }
+}
+
 export function applyAppMode() {
   if (!isInstalledApp()) return
   document.documentElement.classList.add('is-app')
-  // Ya quedó recordado en la sesión: se quita ?source= para que un enlace copiado no active el modo app.
   const url = new URL(window.location.href)
-  if (url.searchParams.has('source')) {
+  rememberAndroidApp(url.searchParams)
+  // Ya quedó recordado: se quitan los parámetros para que un enlace copiado no active el modo app.
+  if (url.searchParams.has('source') || url.searchParams.has('app_version')) {
     url.searchParams.delete('source')
+    url.searchParams.delete('app_version')
     window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
   }
   // Como app nativa: sin zoom con los dedos ni con doble toque (solo en la app, no en la web).

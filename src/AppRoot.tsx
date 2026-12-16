@@ -5,6 +5,7 @@ import { AuthProvider } from './app/AuthProvider'
 import { SiteSettingsProvider } from './app/SiteSettingsProvider'
 import { router } from './app/router'
 import { AppLaunch } from './components/AppLaunch'
+import { UpdatePrompt } from './components/UpdatePrompt'
 import { AdminProvider } from './features/admin/AdminProvider'
 import { applyManifestForPath } from './lib/pwaManifest'
 
@@ -20,6 +21,7 @@ export function AppRoot() {
           <AdminProvider>
             <RouterProvider router={router} />
             <AppLaunch />
+            <UpdatePrompt />
           </AdminProvider>
         </SiteSettingsProvider>
       </AuthProvider>
