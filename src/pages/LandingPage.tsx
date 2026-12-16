@@ -4,10 +4,8 @@ import {
   Download,
   Handshake,
   HeartHandshake,
-  MessageCircle,
   Newspaper,
   UsersRound,
-  Vote,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
@@ -98,52 +96,13 @@ export function LandingPage() {
         </a>
       </section>
 
-      <div className="landing-marquee" aria-hidden="true">
+      <div className="landing-marquee" id="descubre" aria-hidden="true">
         <div>
           {[...PILLARS, ...PILLARS].map((pillar, index) => (
             <span key={`${pillar}-${index}`}>{pillar}</span>
           ))}
         </div>
       </div>
-
-      <section className="landing-section" id="descubre">
-        <p className="landing-eyebrow" data-reveal>
-          Lo que estamos construyendo
-        </p>
-        <h2 data-reveal>Una plataforma para informarte, opinar y actuar.</h2>
-        <div className="landing-features">
-          <Link to="/noticias" className="landing-feature" data-reveal>
-            <span className="landing-feature-icon blue">
-              <Newspaper aria-hidden="true" />
-            </span>
-            <h3>Portal de noticias</h3>
-            <p>Opinión y análisis con voz propia sobre lo que pasa en el país.</p>
-            <span className="landing-feature-link">
-              Leer ahora <ArrowRight aria-hidden="true" />
-            </span>
-          </Link>
-          <Link to="/categoria/opinion" className="landing-feature" data-reveal>
-            <span className="landing-feature-icon red">
-              <MessageCircle aria-hidden="true" />
-            </span>
-            <h3>Foro ciudadano</h3>
-            <p>Un espacio abierto para conversar con respeto y proponer ideas.</p>
-            <span className="landing-feature-link">
-              Participar <ArrowRight aria-hidden="true" />
-            </span>
-          </Link>
-          <Link to="/categoria/cambio" className="landing-feature" data-reveal>
-            <span className="landing-feature-icon green">
-              <Vote aria-hidden="true" />
-            </span>
-            <h3>Proyecto Cambio</h3>
-            <p>Súmate al movimiento que impulsa una nueva opción política.</p>
-            <span className="landing-feature-link">
-              Unirme <ArrowRight aria-hidden="true" />
-            </span>
-          </Link>
-        </div>
-      </section>
 
       {articles.length > 0 && (
         <section className="landing-section">
