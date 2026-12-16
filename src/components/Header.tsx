@@ -256,6 +256,12 @@ export function Header() {
                   )}
                 </div>
               </div>
+              <p className="drawer-credit">
+                <span className="drawer-credit-by">
+                  App by: <strong>Juan Taveras</strong>
+                </span>
+                <small>© {Math.max(new Date().getFullYear(), 2027)} SumateRD</small>
+              </p>
             </div>
           </div>,
           document.body,

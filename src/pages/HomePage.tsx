@@ -1,114 +1,24 @@
-import { collection, getDocs, limit, orderBy, query, where } from 'firebase/firestore'
-import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, MessageCircle } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useSiteSettings } from '../app/SiteSettingsProvider'
 import { ArticleCard, ArticleMeta, CategoryBadge, FitImage } from '../components/ArticleParts'
 import { ContentSkeleton, EmptyState, ErrorState } from '../components/Ui'
-import { db } from '../firebase/client'
 import { isPublicCategory } from '../lib/constants'
 import { useRevealOnScroll } from '../lib/reveal'
 import { getFeedArticles } from '../services/articles'
-import type { Article, CarouselPanel } from '../types'
-
-function HeroCarousel({ panels }: { panels: CarouselPanel[] }) {
-  const [index, setIndex] = useState(0)
-  const touch = useRef(0)
-  useEffect(() => {
-    if (panels.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = setInterval(() => setIndex((i) => (i + 1) % panels.length), 6500)
-    return () => clearInterval(id)
-  }, [panels.length])
-  if (!panels.length) return null
-  const panel = panels[index]
-  return (
-    <section
-      className="hero"
-      onTouchStart={(e) => {
-        touch.current = e.touches[0].clientX
-      }}
-      onTouchEnd={(e) => {
-        const delta = e.changedTouches[0].clientX - touch.current
-        if (Math.abs(delta) > 45)
-          setIndex((i) => (i + (delta < 0 ? 1 : panels.length - 1)) % panels.length)
-      }}
-      aria-roledescription="carrusel"
-      aria-label="Destacados"
-    >
-      <img
-        src={panel.imageUrl}
-        alt={panel.imageAlt}
-        width="1600"
-        height="720"
-        fetchPriority="high"
-      />
-      <div className="hero-shade" />
-      <div className="hero-context" aria-hidden="true">
-        <span>SumateRD</span>
-        <span>República Dominicana</span>
-      </div>
-      <div className="hero-content">
-        <p className="eyebrow">
-          <i /> En portada
-        </p>
-        <h1>{panel.title}</h1>
-        <p>{panel.message}</p>
-        {panel.buttonText && panel.buttonUrl && (
-          <Link className="button light" to={panel.buttonUrl}>
-            {panel.buttonText}
-            <ArrowRight aria-hidden="true" />
-          </Link>
-        )}
-      </div>
-      {panels.length > 1 && (
-        <>
-          <button
-            className="hero-arrow left"
-            onClick={() => setIndex((i) => (i + panels.length - 1) % panels.length)}
-            aria-label="Panel anterior"
-          >
-            <ChevronLeft />
-          </button>
-          <button
-            className="hero-arrow right"
-            onClick={() => setIndex((i) => (i + 1) % panels.length)}
-            aria-label="Panel siguiente"
-          >
-            <ChevronRight />
-          </button>
-          <div className="dots">
-            {panels.map((p, i) => (
-              <button
-                key={p.id}
-                className={i === index ? 'active' : ''}
-                onClick={() => setIndex(i)}
-                aria-label={`Ir al panel ${i + 1}`}
-                aria-current={i === index}
-              />
-            ))}
-          </div>
-        </>
-      )}
-    </section>
-  )
-}
+import type { Article } from '../types'
 
 export function HomePage() {
   const settings = useSiteSettings()
   const [articles, setArticles] = useState<Article[]>([])
-  const [panels, setPanels] = useState<CarouselPanel[]>([])
   const [manualOrder, setManualOrder] = useState(false)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
   useEffect(() => {
-    Promise.allSettled([
-      getFeedArticles(30),
-      getDocs(
-        query(collection(db, 'carousel'), where('active', '==', true), orderBy('order'), limit(8)),
-      ),
-    ])
-      .then(([articleResult, panelResult]) => {
+    Promise.allSettled([getFeedArticles(30)])
+      .then(([articleResult]) => {
         if (articleResult.status === 'fulfilled') {
           setManualOrder(articleResult.value.manuallyOrdered)
           setArticles(
@@ -117,14 +27,7 @@ export function HomePage() {
               .slice(0, 10),
           )
         }
-        if (panelResult.status === 'fulfilled') {
-          setPanels(
-            panelResult.value.docs.map(
-              (item) => ({ id: item.id, ...item.data() }) as CarouselPanel,
-            ),
-          )
-        }
-        if (articleResult.status === 'rejected' || panelResult.status === 'rejected') {
+        if (articleResult.status === 'rejected') {
           setLoadError('Parte de la portada no está disponible en este momento. Intenta recargar.')
         }
       })
@@ -148,7 +51,6 @@ export function HomePage() {
         ) : (
           <>
             {loadError && <ErrorState message={loadError} />}
-            <HeroCarousel panels={panels} />
             {main ? (
               <section className="featured-block" aria-labelledby="destacado">
                 <div className="home-section-label">

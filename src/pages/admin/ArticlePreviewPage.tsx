@@ -10,7 +10,7 @@ import {
   signatureFor,
 } from '../../components/ArticleParts'
 import { AuthorBox } from '../../components/AuthorParts'
-import { getAuthorById } from '../../services/authors'
+import { getAuthorForArticle } from '../../services/authors'
 import { useAdmin } from '../../features/admin/AdminProvider'
 import { ErrorState, Spinner } from '../../components/Ui'
 import { getArticleById } from '../../services/articles'
@@ -21,11 +21,11 @@ export function ArticlePreviewPage() {
   const { profile } = useAdmin()
   const [author, setAuthor] = useState<Author | null>(null)
   useEffect(() => {
-    if (!article?.authorProfileId) return setAuthor(null)
-    getAuthorById(article.authorProfileId)
+    if (!article) return setAuthor(null)
+    getAuthorForArticle(article)
       .then(setAuthor)
       .catch(() => setAuthor(null))
-  }, [article?.authorProfileId])
+  }, [article])
   useEffect(() => {
     getArticleById(id)
       .then(setArticle)

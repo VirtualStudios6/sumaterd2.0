@@ -36,3 +36,28 @@ export async function getArticlesByAuthor(authorId: string) {
   )
   return snap.docs.map((d) => ({ id: d.id, ...d.data() }) as Article)
 }
+
+export async function getAuthorByName(name: string) {
+  const clean = name.trim()
+  if (!clean) return null
+  const snap = await getDocs(query(collection(db, 'authors'), where('name', '==', clean), limit(1)))
+  return snap.empty ? null : ({ id: snap.docs[0].id, ...snap.docs[0].data() } as Author)
+}
+
+/**
+ * Autor que firma un artículo: el perfil enlazado o, para artículos anteriores sin
+ * enlace, el perfil cuyo nombre coincide con quien lo escribió o lo publicó. Así la
+ * firma manuscrita del autor aparece en todos sus artículos.
+ */
+export async function getAuthorForArticle(article: Article) {
+  if (article.authorProfileId) {
+    const linked = await getAuthorById(article.authorProfileId)
+    if (linked) return linked
+  }
+  for (const name of new Set([article.authorName, article.publisher?.name])) {
+    if (!name) continue
+    const found = await getAuthorByName(name)
+    if (found) return found
+  }
+  return null
+}

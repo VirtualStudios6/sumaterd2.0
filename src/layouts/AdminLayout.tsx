@@ -1,14 +1,15 @@
 import {
   Bell,
+  ChevronDown,
   ExternalLink,
   FileText,
-  Images,
   LayoutDashboard,
   LogOut,
   Menu,
   MessageSquareText,
   PenSquare,
   Settings,
+  SlidersHorizontal,
   UserPen,
   UserRoundCog,
   Vote,
@@ -41,6 +42,7 @@ export function AdminLayout() {
     navigate('/admin/login')
   }
   const email = user?.email || ''
+  const groupActive = /^\/admin\/(users|change|settings)/.test(pathname)
   const links = (
     <>
       <NavLink to="/admin" end>
@@ -52,24 +54,30 @@ export function AdminLayout() {
       <NavLink to="/admin/authors">
         <PenSquare /> Autores
       </NavLink>
-      <NavLink to="/admin/carousel">
-        <Images /> Portada
-      </NavLink>
       <NavLink to="/admin/notifications">
         <Bell /> Notificaciones
       </NavLink>
       <NavLink to="/admin/forum">
         <MessageSquareText /> Foro
       </NavLink>
-      <NavLink to="/admin/users">
-        <UserRoundCog /> Usuarios
-      </NavLink>
-      <NavLink to="/admin/change">
-        <Vote /> Cambio
-      </NavLink>
-      <NavLink to="/admin/settings">
-        <Settings /> Configuración
-      </NavLink>
+      {/* Sus cifras ya están en el Resumen: se agrupan en un desplegable */}
+      <details className="admin-nav-group" open={groupActive || undefined}>
+        <summary>
+          <SlidersHorizontal /> Administración
+          <ChevronDown className="chevron" aria-hidden="true" />
+        </summary>
+        <div>
+          <NavLink to="/admin/users">
+            <UserRoundCog /> Usuarios
+          </NavLink>
+          <NavLink to="/admin/change">
+            <Vote /> Cambio
+          </NavLink>
+          <NavLink to="/admin/settings">
+            <Settings /> Configuración
+          </NavLink>
+        </div>
+      </details>
     </>
   )
   const foot = (

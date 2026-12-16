@@ -54,8 +54,8 @@ export function SettingsPage() {
         </Link>
       </div>
       <p className="admin-page-intro">
-        Administra los textos principales, la información institucional y el canal oficial de
-        contacto. El carrusel y las publicaciones se gestionan desde sus secciones.
+        Textos del sitio que no dependen de los artículos: identidad, la invitación a participar, la
+        información institucional y el contacto.
       </p>
       <form className="settings-form form" onSubmit={submit}>
         {error && <ErrorState message={error} />}
@@ -94,35 +94,9 @@ export function SettingsPage() {
         </section>
 
         <section>
-          <SectionHeading eyebrow="Portada" title="Presentación editorial">
-            Los paneles con imágenes se administran desde Carrusel principal.
+          <SectionHeading eyebrow="Noticias" title="Invitación a participar">
+            Bloque al final de la portada de noticias en la web, con enlaces al foro y a Cambio.
           </SectionHeading>
-          <Field label="Texto superior">
-            <input
-              maxLength={80}
-              value={settings.homeEyebrow}
-              onChange={(e) => update('homeEyebrow', e.target.value)}
-              required
-            />
-          </Field>
-          <Field label="Título principal">
-            <textarea
-              rows={2}
-              maxLength={180}
-              value={settings.homeTitle}
-              onChange={(e) => update('homeTitle', e.target.value)}
-              required
-            />
-          </Field>
-          <Field label="Descripción">
-            <textarea
-              rows={3}
-              maxLength={500}
-              value={settings.homeDescription}
-              onChange={(e) => update('homeDescription', e.target.value)}
-              required
-            />
-          </Field>
           <div className="settings-grid">
             <Field label="Texto superior de participación">
               <input

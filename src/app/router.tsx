@@ -98,9 +98,6 @@ const NotificationsAdminPage = lazyPage(() =>
     default: m.NotificationsAdminPage,
   })),
 )
-const CarouselAdminPage = lazyPage(() =>
-  import('../pages/admin/CarouselAdminPage').then((m) => ({ default: m.CarouselAdminPage })),
-)
 const SettingsPage = lazyPage(() =>
   import('../pages/admin/SettingsPage').then((m) => ({ default: m.SettingsPage })),
 )
@@ -169,7 +166,7 @@ const routes = [
       { path: 'authors', element: wait(<AuthorsAdminPage />) },
       { path: 'authors/new', element: wait(<AuthorEditorPage />) },
       { path: 'authors/:id/edit', element: wait(<AuthorEditorPage />) },
-      { path: 'carousel', element: wait(<CarouselAdminPage />) },
+      { path: 'carousel', element: <Navigate to="/admin" replace /> },
       { path: 'notifications', element: wait(<NotificationsAdminPage />) },
       { path: 'forum', element: wait(<ForumAdminPage />) },
       { path: 'users', element: wait(<UsersAdminPage />) },

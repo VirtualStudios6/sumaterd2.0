@@ -835,3 +835,125 @@ html.is-app .fit-image:not(.natural) > img {
   margin-top: 18px;
   border-radius: 14px;
 }
+
+/* Redes del menú: las seis en una fila en cualquier ancho -------------------- */
+.mobile-drawer .drawer-social > div {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  flex-wrap: nowrap;
+  gap: 8px;
+  justify-items: center;
+}
+.mobile-drawer .drawer-social .social-strip-icon {
+  width: 100%;
+  max-width: 42px;
+  height: auto;
+  aspect-ratio: 1;
+}
+.drawer-credit {
+  display: grid;
+  gap: 2px;
+  margin: auto 0 0;
+  padding: 26px 12px 4px;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-align: center;
+}
+.drawer-credit strong {
+  color: var(--ink);
+  font-weight: 750;
+}
+.drawer-credit small {
+  font-size: 11.5px;
+}
+
+/* Inicio en la app: sin el bloque final de participación --------------------- */
+html.is-app .home-participation-cta {
+  display: none;
+}
+
+/* Acceso y registro en la app: un solo logo (el de la cabecera) y centrado ----- */
+html.is-app .auth-logo {
+  display: none !important;
+}
+html.is-app .auth-main {
+  padding: 26px 20px 28px;
+}
+html.is-app .auth-head {
+  text-align: center;
+}
+html.is-app .auth-head h1 {
+  font-size: 29px;
+}
+
+/* Mi perfil en la app: compacto y a una columna -------------------------------- */
+html.is-app .profile-page {
+  padding-top: 14px;
+}
+html.is-app .profile-page .page-title {
+  display: none;
+}
+html.is-app .profile-summary-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  text-align: left;
+}
+html.is-app .profile-summary-card .profile-avatar {
+  width: 60px;
+  height: 60px;
+  margin: 0;
+  font-size: 20px;
+}
+html.is-app .profile-identity p {
+  margin: 0;
+  font-size: 12px;
+}
+html.is-app .profile-identity h2 {
+  margin: 2px 0 6px;
+  font-size: 20px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+html.is-app .profile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+html.is-app .profile-badges span {
+  padding: 3px 9px;
+  font-size: 11.5px;
+}
+html.is-app .profile-completion {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+  border-left: 0;
+}
+html.is-app .profile-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+html.is-app .profile-details-card,
+html.is-app .profile-side-stack > section {
+  padding: 18px;
+}
+html.is-app .profile-side-stack {
+  display: grid;
+  gap: 14px;
+}
+html.is-app .profile-form-grid {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+html.is-app .profile-account-card dl > div {
+  padding: 10px 0;
+}
+html.is-app .profile-account-card dd {
+  overflow-wrap: anywhere;
+}

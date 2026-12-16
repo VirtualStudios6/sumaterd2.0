@@ -19,7 +19,7 @@ import { ListenButton } from '../components/ListenButton'
 import { ContentSkeleton, EmptyState, ErrorState } from '../components/Ui'
 import { isPublicCategory, SITE_URL } from '../lib/constants'
 import { getArticleBySlug, getRelated } from '../services/articles'
-import { getAuthorById } from '../services/authors'
+import { getAuthorForArticle } from '../services/authors'
 import type { Article, Author } from '../types'
 import { toDate } from '../utils/date'
 
@@ -28,6 +28,7 @@ export function ArticlePage() {
   const [article, setArticle] = useState<Article | null>(null)
   const [related, setRelated] = useState<Article[]>([])
   const [author, setAuthor] = useState<Author | null>(null)
+  const [authorReady, setAuthorReady] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   useEffect(() => {
@@ -38,11 +39,12 @@ export function ArticlePage() {
         const selected = a && isPublicCategory(a.category) ? a : null
         setArticle(selected)
         setAuthor(null)
+        setAuthorReady(false)
         if (!selected) return
-        if (selected.authorProfileId)
-          getAuthorById(selected.authorProfileId)
-            .then(setAuthor)
-            .catch(() => setAuthor(null))
+        getAuthorForArticle(selected)
+          .then(setAuthor)
+          .catch(() => setAuthor(null))
+          .finally(() => setAuthorReady(true))
         try {
           setRelated(await getRelated(selected))
         } catch {
@@ -139,9 +141,7 @@ export function ArticlePage() {
             ))}
           </div>
         )}
-        {(!article.authorProfileId || author) && (
-          <ArticleSignature {...signatureFor(article, author)} />
-        )}
+        {authorReady && <ArticleSignature {...signatureFor(article, author)} />}
         <ShareButtons title={article.title} url={url} />
         {author && <AuthorBox author={author} />}
       </div>

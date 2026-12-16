@@ -1297,3 +1297,213 @@ a.admin-user.active {
   width: 18px;
   height: 18px;
 }
+
+/* Firma manuscrita: se ve completa, sin recortar, sobre papel blanco */
+.image-preview.is-signature img {
+  aspect-ratio: auto;
+  width: 100%;
+  height: auto;
+  max-height: 160px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  object-fit: contain;
+}
+.image-preview.is-signature button {
+  position: static;
+  margin-top: 8px;
+}
+
+/* Resumen: accesos rápidos compactos ----------------------------------------- */
+.admin-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.admin-quick-chips > span {
+  margin-right: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.admin-quick-chips a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.admin-quick-chips a:hover {
+  border-color: var(--ink);
+}
+.admin-quick-chips svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+/* Resumen: últimas modificaciones -------------------------------------------- */
+.recent-activity-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.recent-activity-head h2 {
+  margin: 0;
+}
+.recent-activity-head a {
+  color: var(--blue);
+  font-size: 13.5px;
+  font-weight: 650;
+}
+.recent-activity ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.recent-activity li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.recent-activity li:first-child {
+  border-top: 0;
+}
+.recent-thumb {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--soft);
+  color: var(--muted);
+}
+.recent-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.recent-thumb svg {
+  width: 18px;
+  height: 18px;
+}
+.recent-title {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.recent-title:hover {
+  color: var(--blue);
+}
+.recent-body small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.recent-body .status-pill {
+  padding: 1px 8px;
+  font-size: 11.5px;
+}
+.recent-actions {
+  display: flex;
+  gap: 4px;
+}
+.recent-actions a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  color: var(--ink-2);
+}
+.recent-actions a:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+.recent-actions svg {
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 560px) {
+  .recent-activity li {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+  .recent-thumb {
+    width: 52px;
+    height: 40px;
+  }
+  .recent-actions {
+    display: none;
+  }
+}
+
+/* Menú: grupo desplegable de administración ---------------------------------- */
+.admin-nav-group summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.admin-nav-group summary::-webkit-details-marker {
+  display: none;
+}
+.admin-nav-group summary:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+.admin-nav-group summary svg {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+.admin-nav-group summary .chevron {
+  margin-left: auto;
+  transition: transform 0.2s ease;
+}
+.admin-nav-group[open] summary .chevron {
+  transform: rotate(180deg);
+}
+.admin-nav-group > div {
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 4px 20px;
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+}
+.admin-nav-group > div a {
+  padding-block: 7px !important;
+  font-size: 13.5px !important;
+}

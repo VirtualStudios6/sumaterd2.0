@@ -51,7 +51,7 @@ export function ImageUploader({
   return (
     <div className="uploader">
       {value ? (
-        <div className="image-preview">
+        <div className={`image-preview${kind === 'signature' ? ' is-signature' : ''}`}>
           <img src={value} alt={alt || 'Vista previa'} />
           <button type="button" onClick={() => void remove()}>
             <Trash2 /> Quitar

@@ -1,27 +1,41 @@
 import { useEffect, useState } from 'react'
 import {
+  ExternalLink,
   FileText,
-  Images,
+  ImageOff,
   MessageSquareText,
   PenLine,
   Plus,
   Settings,
   UserRoundCog,
-  Users,
   Vote,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { categoryName } from '../../components/ArticleParts'
 import { ErrorState, Spinner } from '../../components/Ui'
 import { getAdminArticles, getDashboardCounts } from '../../services/articles'
 import type { Article } from '../../types'
-import { formatDate } from '../../utils/date'
+import { formatDate, toDate } from '../../utils/date'
+
+/** "hace 5 min", "hace 3 h", "ayer"… y la fecha completa a partir de una semana. */
+function timeAgo(value: Article['updatedAt']) {
+  const date = toDate(value)
+  if (!date) return 'Sin fecha'
+  const minutes = Math.round((Date.now() - date.getTime()) / 60000)
+  if (minutes < 1) return 'Ahora mismo'
+  if (minutes < 60) return `Hace ${minutes} min`
+  const hours = Math.round(minutes / 60)
+  if (hours < 24) return `Hace ${hours} h`
+  const days = Math.round(hours / 24)
+  if (days === 1) return 'Ayer'
+  if (days < 7) return `Hace ${days} días`
+  return formatDate(date)
+}
+
 export function DashboardPage() {
   const [counts, setCounts] = useState<{
-    total: number
     published: number
     drafts: number
-    panels: number
-    users: number
     forumPosts: number
     changeInterests: number
   }>()
@@ -31,7 +45,7 @@ export function DashboardPage() {
     Promise.all([getDashboardCounts(), getAdminArticles()])
       .then(([c, a]) => {
         setCounts(c)
-        setRecent(a.slice(0, 5))
+        setRecent(a.slice(0, 6))
       })
       .catch(() => setError('No se pudo cargar el resumen. Revisa la conexión y tus permisos.'))
   }, [])
@@ -59,8 +73,6 @@ export function DashboardPage() {
                 icon: FileText,
                 to: '/admin/articles',
               },
-              { label: 'Borradores', value: counts.drafts, icon: PenLine, to: '/admin/articles' },
-              { label: 'Usuarios', value: counts.users, icon: Users, to: '/admin/users' },
               {
                 label: 'Conversaciones',
                 value: counts.forumPosts,
@@ -73,12 +85,6 @@ export function DashboardPage() {
                 icon: Vote,
                 to: '/admin/change',
               },
-              {
-                label: 'Paneles activos',
-                value: counts.panels,
-                icon: Images,
-                to: '/admin/carousel',
-              },
             ].map(({ label, value, icon: Icon, to }) => (
               <Link key={label} to={to}>
                 <span>
@@ -90,82 +96,67 @@ export function DashboardPage() {
           </div>
         )
       )}
-      <section className="admin-section">
-        <h2>Accesos rápidos</h2>
-        <div className="admin-quick-grid">
-          <Link to="/admin/articles">
-            <FileText />
-            <span>
-              <strong>Contenido</strong>
-              <small>Publicar y editar artículos</small>
-            </span>
-          </Link>
-          <Link to="/admin/carousel">
-            <Images />
-            <span>
-              <strong>Portada</strong>
-              <small>Ordenar el carrusel</small>
-            </span>
-          </Link>
-          <Link to="/admin/forum">
-            <MessageSquareText />
-            <span>
-              <strong>Foro</strong>
-              <small>Moderar conversaciones</small>
-            </span>
-          </Link>
-          <Link to="/admin/users">
-            <UserRoundCog />
-            <span>
-              <strong>Usuarios</strong>
-              <small>Gestionar cuentas</small>
-            </span>
-          </Link>
-          <Link to="/admin/change">
-            <Vote />
-            <span>
-              <strong>Cambio</strong>
-              <small>Dar seguimiento</small>
-            </span>
-          </Link>
-          <Link to="/admin/settings">
-            <Settings />
-            <span>
-              <strong>Configuración</strong>
-              <small>Editar textos y datos del sitio</small>
-            </span>
-          </Link>
+      <nav className="admin-quick-chips" aria-label="Accesos rápidos">
+        <span>Accesos rápidos</span>
+        <Link to="/admin/users">
+          <UserRoundCog aria-hidden="true" /> Usuarios
+        </Link>
+        <Link to="/admin/settings">
+          <Settings aria-hidden="true" /> Configuración
+        </Link>
+      </nav>
+      <section className="admin-section recent-activity">
+        <div className="recent-activity-head">
+          <h2>Últimas modificaciones</h2>
+          <Link to="/admin/articles">Ver todos</Link>
         </div>
-      </section>
-      <section className="admin-section">
-        <h2>Últimas modificaciones</h2>
         {recent.length ? (
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Título</th>
-                  <th>Estado</th>
-                  <th>Modificado</th>
-                </tr>
-              </thead>
-              <tbody>
-                {recent.map((a) => (
-                  <tr key={a.id}>
-                    <td>
-                      <Link to={`/admin/articles/${a.id}/edit`}>{a.title}</Link>
-                    </td>
-                    <td>
-                      <span className={`status-pill ${a.status}`}>
-                        {a.status === 'published' ? 'Publicado' : 'Borrador'}
-                      </span>
-                    </td>
-                    <td>{formatDate(a.updatedAt)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ul>
+            {recent.map((a) => (
+              <li key={a.id}>
+                <Link className="recent-thumb" to={`/admin/articles/${a.id}/edit`} tabIndex={-1}>
+                  {a.coverImage ? (
+                    <img src={a.coverImage} alt="" loading="lazy" />
+                  ) : (
+                    <ImageOff aria-hidden="true" />
+                  )}
+                </Link>
+                <div className="recent-body">
+                  <Link to={`/admin/articles/${a.id}/edit`} className="recent-title">
+                    {a.title || 'Sin título'}
+                  </Link>
+                  <small>
+                    <span className={`status-pill ${a.status}`}>
+                      {a.status === 'published' ? 'Publicado' : 'Borrador'}
+                    </span>
+                    <span>{categoryName(a.category)}</span>
+                    {a.authorName && <span>{a.authorName}</span>}
+                    <time title={formatDate(a.updatedAt)}>{timeAgo(a.updatedAt)}</time>
+                  </small>
+                </div>
+                <div className="recent-actions">
+                  <Link
+                    to={`/admin/articles/${a.id}/edit`}
+                    aria-label={`Editar ${a.title}`}
+                    title="Editar"
+                  >
+                    <PenLine aria-hidden="true" />
+                  </Link>
+                  {a.status === 'published' && (
+                    <a
+                      href={`/articulo/${a.slug}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Ver ${a.title} en el sitio`}
+                      title="Ver en el sitio"
+                    >
+                      <ExternalLink aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
         ) : (
           <p>No hay modificaciones para mostrar.</p>
         )}

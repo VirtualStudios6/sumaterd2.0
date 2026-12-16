@@ -684,7 +684,7 @@ export function ProfilePage() {
                 </dl>
               </section>
 
-              {hasPassword ? (
+              {hasPassword && (
                 <section>
                   <h2>Cambiar contraseña</h2>
                   <form className="form" onSubmit={savePassword}>
@@ -702,17 +702,6 @@ export function ProfilePage() {
                     />
                     <button className="button full">Cambiar contraseña</button>
                   </form>
-                </section>
-              ) : (
-                <section className="profile-provider-note">
-                  <ShieldCheck aria-hidden="true" />
-                  <div>
-                    <h2>Protegida por Google</h2>
-                    <p>
-                      La contraseña y la seguridad de acceso se administran desde tu cuenta de
-                      Google.
-                    </p>
-                  </div>
                 </section>
               )}
 

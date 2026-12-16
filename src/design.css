@@ -1451,8 +1451,12 @@ html.is-app .tab-bar a:active {
   align-self: start;
 }
 .signature-image {
-  /* Del tamaño del nombre del autor */
-  max-width: min(180px, 100%);
-  max-height: 34px;
+  /* Algo mayor que el nombre del autor, sin recortar ningún trazo */
+  width: auto;
+  height: auto;
+  max-width: min(200px, 100%);
+  max-height: 64px;
+  aspect-ratio: auto;
+  object-fit: contain;
   margin-top: 6px;
 }
