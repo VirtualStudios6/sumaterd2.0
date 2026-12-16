@@ -12,7 +12,7 @@ import { Link } from 'react-router-dom'
 import { useSiteSettings } from '../app/SiteSettingsProvider'
 import { categoryName, FitImage } from '../components/ArticleParts'
 import { isInstalledApp } from '../lib/appMode'
-import { isPublicCategory } from '../lib/constants'
+import { DONATE_URL, isPublicCategory } from '../lib/constants'
 import { useRevealOnScroll } from '../lib/reveal'
 import { getFeedArticles } from '../services/articles'
 import type { Article } from '../types'
@@ -145,7 +145,7 @@ export function LandingPage() {
             </p>
             <div className="landing-join-actions">
               <a
-                href="https://www.patreon.com/cw/SumateRD/membership"
+                href={DONATE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="landing-btn light small"
@@ -172,7 +172,7 @@ export function LandingPage() {
 
       <footer className="landing-footer">
         <span>
-          © {new Date().getFullYear()} {siteName}
+          © {Math.max(new Date().getFullYear(), 2027)} {siteName}
         </span>
         <nav aria-label="Información">
           <Link to="/sobre-nosotros">Sobre nosotros</Link>

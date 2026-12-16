@@ -2,6 +2,7 @@ import { Instagram, Youtube } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useSiteSettings } from '../app/SiteSettingsProvider'
 import { CATEGORIES } from '../lib/constants'
+import { TelegramIcon, WhatsAppIcon } from './ArticleParts'
 import { Brand } from './Brand'
 
 // Añade aquí nuevas redes cuando estén activas; no se muestran enlaces vacíos.
@@ -21,6 +22,8 @@ const SOCIAL_LINKS = [
     href: 'https://www.youtube.com/@tusumaterd',
     icon: Youtube,
   },
+  { label: 'WhatsApp', href: '', icon: WhatsAppIcon },
+  { label: 'Telegram', href: '', icon: TelegramIcon },
 ]
 
 function XLogo(props: { 'aria-hidden'?: boolean | 'true' }) {
@@ -43,7 +46,7 @@ export function Footer() {
           <Brand />
           <p>{footerText}</p>
           <div className="footer-social">
-            {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
+            {SOCIAL_LINKS.filter(({ href }) => href).map(({ label, href, icon: Icon }) => (
               <a
                 key={label}
                 href={href}
@@ -74,7 +77,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="container footer-bottom">
-        © {new Date().getFullYear()} {siteName}. Todos los derechos reservados.
+        © {Math.max(new Date().getFullYear(), 2027)} {siteName}. Todos los derechos reservados.
       </div>
     </footer>
   )

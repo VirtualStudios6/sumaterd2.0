@@ -34,5 +34,22 @@ export function isInstalledApp(): boolean {
 }
 
 export function applyAppMode() {
-  if (isInstalledApp()) document.documentElement.classList.add('is-app')
+  if (!isInstalledApp()) return
+  document.documentElement.classList.add('is-app')
+  // Como app nativa: sin zoom con los dedos ni con doble toque (solo en la app, no en la web).
+  document
+    .querySelector('meta[name="viewport"]')
+    ?.setAttribute(
+      'content',
+      'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover',
+    )
+  const blockGesture = (event: Event) => event.preventDefault()
+  document.addEventListener('gesturestart', blockGesture, { passive: false })
+  document.addEventListener(
+    'touchmove',
+    (event) => {
+      if (event.touches.length > 1) event.preventDefault()
+    },
+    { passive: false },
+  )
 }

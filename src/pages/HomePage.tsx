@@ -142,6 +142,11 @@ export function HomePage() {
     sociedad: 'Comunidades, vida cotidiana y la política que nos afecta.',
     cultura: 'Arte, música, tradiciones e identidad dominicana.',
     cambio: 'Ideas y participación para construir una nueva opción.',
+    migracion: 'La migración haitiana y su impacto en el país.',
+    religion: 'Fe, iglesias y valores en la vida dominicana.',
+    loteria: 'Resultados, sorteos y todo sobre la lotería.',
+    deporte: 'Béisbol, atletas y la pasión deportiva dominicana.',
+    musica: 'Merengue, bachata, dembow y los artistas del país.',
   }
   return (
     <>

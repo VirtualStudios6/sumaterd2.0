@@ -826,6 +826,12 @@ body {
 .social-strip-icon.youtube {
   background: #ff0000;
 }
+.social-strip-icon.whatsapp {
+  background: #25d366;
+}
+.social-strip-icon.telegram {
+  background: #229ed9;
+}
 .site-header.is-scrolled .social-strip {
   display: none;
 }
@@ -1374,6 +1380,8 @@ img {
 html.is-app,
 html.is-app body {
   overscroll-behavior-y: none;
+  /* Sin zoom: solo desplazamiento, como una app nativa */
+  touch-action: pan-x pan-y;
 }
 html.is-app body {
   -webkit-touch-callout: none;
@@ -1443,6 +1451,8 @@ html.is-app .tab-bar a:active {
   align-self: start;
 }
 .signature-image {
-  max-width: min(320px, 100%);
-  max-height: 120px;
+  /* Del tamaño del nombre del autor */
+  max-width: min(180px, 100%);
+  max-height: 34px;
+  margin-top: 6px;
 }

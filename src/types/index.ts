@@ -1,7 +1,18 @@
 import type { Timestamp } from 'firebase/firestore'
 
 export type ArticleStatus = 'draft' | 'published'
-export type CategorySlug = 'opinion' | 'sociedad' | 'cultura' | 'politica' | 'cambio' | 'actualidad'
+export type CategorySlug =
+  | 'opinion'
+  | 'sociedad'
+  | 'cultura'
+  | 'politica'
+  | 'cambio'
+  | 'actualidad'
+  | 'migracion'
+  | 'religion'
+  | 'loteria'
+  | 'deporte'
+  | 'musica'
 
 export interface Article {
   id: string

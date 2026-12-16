@@ -13,6 +13,7 @@ import { type FormEvent, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { ErrorState } from '../components/Ui'
+import { DONATE_URL } from '../lib/constants'
 import { registerChangeInterest } from '../services/change'
 import type { ChangeInterestInput, ChangeParticipation } from '../types'
 import { formatCedula, isValidCedula, normalizeCedula } from '../utils/cedula'
@@ -392,6 +393,17 @@ export function ChangePage() {
             </form>
           )}
         </div>
+
+        <section className="change-donate">
+          <HeartHandshake aria-hidden="true" />
+          <div>
+            <h2>Apoya el Proyecto Cambio</h2>
+            <p>Tu aporte nos ayuda a llegar a más comunidades y a construir una nueva opción.</p>
+          </div>
+          <a className="button" href={DONATE_URL} target="_blank" rel="noopener noreferrer">
+            Donar
+          </a>
+        </section>
 
         <a
           className="change-jce"

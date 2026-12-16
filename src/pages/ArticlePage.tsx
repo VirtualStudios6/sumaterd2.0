@@ -15,6 +15,7 @@ import {
 } from '../components/ArticleParts'
 import { AiSummaryButton, ArticleAppBar } from '../components/ArticleAppBar'
 import { AuthorBox } from '../components/AuthorParts'
+import { ListenButton } from '../components/ListenButton'
 import { EmptyState, ErrorState, Spinner } from '../components/Ui'
 import { isPublicCategory, SITE_URL } from '../lib/constants'
 import { getArticleBySlug, getRelated } from '../services/articles'
@@ -120,6 +121,7 @@ export function ArticlePage() {
         <p className="dek">{article.summary}</p>
         <ArticleMeta article={article} />
         <div className="article-tools">
+          <ListenButton title={article.title} summary={article.summary} />
           <AiSummaryButton />
         </div>
       </header>

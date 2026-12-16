@@ -18,6 +18,7 @@ import { useAuth } from '../app/AuthProvider'
 import { isInstalledApp } from '../lib/appMode'
 import { CATEGORIES } from '../lib/constants'
 import { logoutUser } from '../services/auth'
+import { TelegramIcon, WhatsAppIcon } from './ArticleParts'
 import { Brand } from './Brand'
 import { ThemeSwitchRow, ThemeToggle } from './ThemeToggle'
 
@@ -49,6 +50,8 @@ const SOCIAL_LINKS = [
     className: 'youtube',
     icon: <Youtube aria-hidden="true" />,
   },
+  { label: 'WhatsApp', href: '', className: 'whatsapp', icon: <WhatsAppIcon /> },
+  { label: 'Telegram', href: '', className: 'telegram', icon: <TelegramIcon /> },
 ]
 
 // Ya están en la barra inferior de la app; no se repiten en el menú lateral.
@@ -94,7 +97,7 @@ export function Header() {
           <NavLink to="/noticias" end>
             Inicio
           </NavLink>
-          {CATEGORIES.map((c) => (
+          {CATEGORIES.filter((c) => c.main).map((c) => (
             <NavLink key={c.slug} to={`/categoria/${c.slug}`}>
               {c.name}
             </NavLink>

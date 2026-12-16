@@ -220,12 +220,22 @@ export function MarkdownContent({ content }: { content: string }) {
   )
 }
 
-function WhatsAppIcon() {
+export function WhatsAppIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path
         fill="currentColor"
         d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.07.9.91-2.99-.2-.31a8.2 8.2 0 1 1 6.86 3.73Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.07-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.13.16 1.75 2.67 4.24 3.75.59.25 1.05.4 1.41.52.6.19 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"
+      />
+    </svg>
+  )
+}
+export function TelegramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M21.94 4.3a1.3 1.3 0 0 0-1.78-1.2L2.8 9.8c-1.17.47-1.06 2.16.16 2.47l4.27 1.1 1.62 5.13c.32 1 1.6 1.3 2.33.55l2.32-2.37 4.2 3.08c.8.59 1.95.15 2.15-.82l2.09-14.64ZM9.7 14.06l7.9-6.97-6.2 8.03-.27 2.86-1.43-3.92Z"
       />
     </svg>
   )
@@ -271,6 +281,14 @@ export function ShareButtons({ title, url }: { title: string; url: string }) {
           aria-label="Compartir por WhatsApp"
         >
           <WhatsAppIcon />
+        </a>
+        <a
+          href={`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Compartir por Telegram"
+        >
+          <TelegramIcon />
         </a>
         <a
           href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`}
